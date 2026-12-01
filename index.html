@@ -101,7 +101,7 @@
     .book-left-unified { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; padding:clamp(20px,3.5vh,40px) clamp(24px,3.2vw,52px) clamp(20px,3.5vh,40px) clamp(32px,4.8vw,78px); }
     .book-goal-text-col { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; padding:clamp(22px,4vh,48px) clamp(26px,3.6vw,64px) clamp(44px,5.5vh,64px); }
     .book-goal-media-col { position:relative; width:100%; height:100%; overflow:hidden; background:#141418; }
-    .book-goal-media-col :is(img,video) { width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform .7s var(--ease-smooth); }
+    .book-goal-media-col :is(img,video,iframe) { width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform .7s var(--ease-smooth); }
     .book-goal-media-col:hover :is(img,video) { transform:scale(1.03); }
 
     .reveal-item { opacity:0; transform:translate3d(-14px,8px,0); transition:opacity .32s var(--ease-smooth),transform .32s var(--ease-smooth); will-change:opacity,transform; }
@@ -112,7 +112,7 @@
     .spread-revealed .reveal-r1 { transition-delay:.10s; } .spread-revealed .reveal-r2 { transition-delay:.15s; } .spread-revealed .reveal-r3 { transition-delay:.20s; }
     body.admin-edit-mode :is(.reveal-item,.phil-ceo-anim,.phil-history-year-block,.hof-col-block) { opacity:1!important; transform:none!important; filter:none!important; transition:none!important; }
 
-    /* 학원소개 쇼룸 (대표 인사말: 본문 하단 밑줄과 사진 하단 정확히 일직선 정렬) */
+    /* 학원소개 쇼룸 (대표 인사말: 텍스트 가로 약 1/10 축소 · 사진 텍스트 옆 밀착 & 2배 확대 · 하단 밑줄 정렬) */
     #view-philosophy { background:#fff; color:#141414; position:relative; }
     .phil-top-stage { position:relative; width:100%; height:100vh; min-height:0; overflow:hidden; background:#fff; }
     .phil-layer-bg-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none; z-index:1; }
@@ -121,12 +121,12 @@
     .phil-ceo-anim { opacity:0; transform:translate3d(0,22px,0); transition:opacity .4s var(--ease-smooth),transform .4s var(--ease-smooth); will-change:opacity,transform; }
     .phil-ceo-layer.is-entered .phil-ceo-anim { opacity:1; transform:translate3d(0,0,0); }
     .phil-ceo-layer.is-entered .d1 { transition-delay:0s; } .phil-ceo-layer.is-entered .d2 { transition-delay:.04s; } .phil-ceo-layer.is-entered .d3 { transition-delay:.08s; } .phil-ceo-layer.is-entered .d4 { transition-delay:.12s; }
-    .phil-ceo-grid { position:relative; z-index:10; width:100%; max-width:1620px; margin:0 auto; padding:clamp(14px,2.4vh,30px) clamp(24px,4vw,64px) clamp(16px,2.4vh,30px) clamp(16px,2.4vw,38px); display:grid; grid-template-columns:minmax(360px,1.42fr) minmax(240px,.58fr); grid-template-rows:auto auto; column-gap:clamp(22px,3.2vw,52px); row-gap:0; align-items:stretch; }
-    .phil-ceo-text-col { grid-column:1/2; grid-row:1/2; display:flex; flex-direction:column; justify-content:flex-start; padding-bottom:14px; border-bottom:1px solid #E5E5E5; max-height:calc(100vh - var(--topbar-h) - 86px); overflow-y:auto; scrollbar-width:none; }
+    .phil-ceo-grid { position:relative; z-index:10; width:100%; max-width:1760px; margin:0 auto; padding:clamp(14px,2.2vh,28px) clamp(24px,3.6vw,56px) clamp(14px,2vh,26px) clamp(16px,2.2vw,36px); display:grid; grid-template-columns:minmax(340px,1.08fr) minmax(360px,.92fr); grid-template-rows:auto auto; column-gap:clamp(12px,1.5vw,24px); row-gap:0; align-items:stretch; }
+    .phil-ceo-text-col { grid-column:1/2; grid-row:1/2; display:flex; flex-direction:column; justify-content:flex-start; padding-bottom:14px; border-bottom:1px solid #E5E5E5; max-height:calc(100vh - var(--topbar-h) - 82px); overflow-y:auto; scrollbar-width:none; }
     .phil-ceo-text-col::-webkit-scrollbar { display:none; }
     .phil-ceo-sign-row { grid-column:1/2; grid-row:2/3; padding-top:12px; }
-    .phil-ceo-portrait-col { grid-column:2/3; grid-row:1/2; position:relative; align-self:stretch; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
-    .phil-ceo-portrait-img { width:100%; max-width:410px; height:100%; max-height:min(64vh,560px); object-fit:cover; object-position:top center; border-radius:16px; display:block; }
+    .phil-ceo-portrait-col { grid-column:2/3; grid-row:1/2; position:relative; align-self:stretch; display:flex; align-items:flex-end; justify-content:flex-start; overflow:hidden; }
+    .phil-ceo-portrait-img { width:100%; max-width:820px; height:100%; min-height:min(64vh,580px); max-height:calc(100vh - var(--topbar-h) - 86px); object-fit:cover; object-position:top center; border-radius:16px; display:block; }
     .phil-mission-layer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:var(--topbar-h) clamp(16px,2.5vw,40px) 48px; background:#fff; opacity:0; transform:translate3d(0,40px,0); pointer-events:none; will-change:opacity,transform; z-index:20; overflow:hidden; }
     .phil-mission-layer.is-active { pointer-events:auto; }
     .phil-mission-full-inner { position:relative; z-index:10; width:100%; max-width:none; }
@@ -135,15 +135,15 @@
     body.admin-edit-mode .phil-ceo-text-col { max-height:none; overflow:visible; }
     body.admin-edit-mode .phil-mission-layer { min-height:44vh; border-top:2px dashed rgba(255,107,0,.45); border-bottom:2px dashed rgba(255,107,0,.45); background:#FFFDF9; }
 
-    /* 연혁 */
+    /* 연혁 (타임라인 가로 한계 1.5배 확장: 450px -> 680px, 한 줄로 시원하게 출력) */
     .phil-curtain-section { position:relative; width:100%; background:#09090D; color:#fff; overflow-x:clip; }
     .phil-curtain-bg-sticky { position:sticky; top:0; width:100%; height:100vh; overflow:hidden; z-index:1; pointer-events:none; }
     .phil-curtain-media,.adm-curtain-media { width:100%; height:100%; object-fit:cover; object-position:center; will-change:transform; }
     .phil-curtain-dim,.adm-curtain-dim { position:absolute; inset:0; pointer-events:none; }
     .phil-curtain-top-blend { position:absolute; top:0; left:0; right:0; height:130px; background:linear-gradient(180deg,rgba(9,9,13,.88) 0%,transparent 100%); pointer-events:none; z-index:4; }
-    .phil-curtain-foreground { position:relative; z-index:15; margin-top:-100vh; min-height:100vh; padding:calc(var(--topbar-h) + 56px) clamp(24px,4.5vw,76px) 128px; }
-    .phil-history-right-shift { display:flex; justify-content:flex-end; padding-right:clamp(74px,7.2vw,116px); }
-    .phil-history-timeline-wrap { position:relative; padding-left:30px; width:100%; max-width:450px; }
+    .phil-curtain-foreground { position:relative; z-index:15; margin-top:-100vh; min-height:100vh; padding:calc(var(--topbar-h) + 56px) clamp(24px,4vw,68px) 128px; }
+    .phil-history-right-shift { display:flex; justify-content:flex-end; padding-right:clamp(74px,6.5vw,108px); }
+    .phil-history-timeline-wrap { position:relative; padding-left:30px; width:100%; max-width:680px; }
     .phil-history-timeline-wrap::before { content:''; position:absolute; left:6px; top:10px; bottom:10px; width:1px; border-left:1.5px dashed rgba(255,255,255,.36); }
     .phil-history-year-block { position:relative; padding-bottom:24px; opacity:0; transform:translate3d(0,26px,0); transition:opacity .7s var(--ease-smooth),transform .75s var(--ease-smooth); text-shadow:0 2px 14px rgba(0,0,0,.55); will-change:opacity,transform; }
     .phil-history-year-block.is-visible,.hof-col-block.is-visible { opacity:1; transform:translate3d(0,0,0); }
@@ -151,11 +151,10 @@
     .phil-history-node-dot { position:absolute; left:-29px; top:7px; width:10px; height:10px; border-radius:9999px; background:#09090D; border:2.5px solid #FFB800; box-shadow:0 0 0 4px rgba(255,184,0,.22); transition:transform .3s ease,border-color .3s ease,background-color .3s ease; }
     .phil-history-year-block:hover .phil-history-node-dot { border-color:#FF6B00; background:#FF6B00; transform:scale(1.25); }
 
-    /* 명예의 전당 (기둥 없음 · 배경 원본 적용 · 부문 제목 인라인 편집 가능) */
+    /* 명예의 전당 (워터마크 제거 · 기둥 없음 · 배경 원본 적용 · 부문 제목 인라인 편집 가능) */
     .hof-temple-section { position:relative; width:100%; min-height:100vh; overflow:hidden; background:radial-gradient(ellipse 80% 70% at 50% 42%,#EBECEF 0%,#D7D9DD 58%,#C4C7CC 100%); color:#111; padding:calc(var(--topbar-h) + 28px) clamp(18px,3.6vw,52px) 92px; }
     .hof-temple-bg-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:1; pointer-events:none; z-index:1; }
     .hof-temple-bg-veil { position:absolute; inset:0; pointer-events:none; z-index:2; }
-    .hof-temple-watermark { position:absolute; top:4%; left:50%; transform:translateX(-50%); font-family:'Montserrat','Pretendard',sans-serif!important; font-weight:900!important; font-size:clamp(54px,10vw,155px); letter-spacing:.06em; line-height:1; color:rgba(255,255,255,.32); text-shadow:0 2px 24px rgba(0,0,0,.04); white-space:nowrap; user-select:none; pointer-events:none; z-index:3; }
     .hof-temple-inner { position:relative; z-index:10; max-width:1280px; margin:0 auto; padding-right:clamp(0px,5vw,76px); }
     .hof-header-block { text-align:center; margin-bottom:clamp(16px,2.4vh,26px); }
     .hof-title-sub { font-size:clamp(11px,1vw,14px); font-weight:800; color:#4B4F55; letter-spacing:-.02em; line-height:1.25; }
@@ -174,7 +173,7 @@
     body.admin-edit-mode .hof-student-grid-10 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
     body.admin-edit-mode :is(.hof-cell-name,.hof-cell-meta,.hof-cell-school) { white-space:normal; overflow:visible; }
 
-    /* ================= 커리큘럼 쇼룸 & 대형 3D 입체 로드맵 보드 (커서 호버 반응 전면 제거) ================= */
+    /* ================= 커리큘럼 쇼룸 & 대형 3D 입체 로드맵 보드 (전체보기 제외: 왼쪽 텍스트 상단 이동 · 사진/보드 우측 이동) ================= */
     #currShowroomStage { position:relative; width:100%; height:100vh; min-height:0; overflow:hidden; background:#F6F7FA; transition:background-color .65s var(--ease-smooth); }
     .curr-showroom-grid-bg { position:absolute; inset:0; pointer-events:none; z-index:1; opacity:.55; background-image:linear-gradient(30deg,rgba(15,23,42,.03) 1px,transparent 1px),linear-gradient(150deg,rgba(15,23,42,.03) 1px,transparent 1px); background-size:64px 37px; transition:opacity .5s ease; }
     .curr-slide-layer { position:absolute; inset:0; z-index:10; pointer-events:none; will-change:opacity,transform; }
@@ -183,9 +182,9 @@
     .curr-overview-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
     .curr-overview-overlay { position:absolute; inset:0; z-index:2; pointer-events:none; }
     .curr-overview-content { position:relative; z-index:10; width:100%; max-width:1520px; margin:0 auto; padding:0 clamp(148px,12vw,190px) 0 clamp(32px,8vw,130px); }
-    .curr-course-inner { width:100%; height:100%; max-width:1680px; margin:0 auto; padding:calc(var(--topbar-h) + 12px) clamp(144px,11.5vw,186px) 28px clamp(24px,4vw,76px); display:grid; grid-template-columns:minmax(250px,.68fr) minmax(460px,1.62fr); align-items:center; gap:clamp(20px,3vw,48px); }
-    .curr-course-text { will-change:transform,opacity; }
-    .curr-course-visual-wrap { position:relative; width:100%; height:clamp(360px,74vh,700px); display:flex; align-items:center; justify-content:center; will-change:transform,opacity; perspective:1400px; }
+    .curr-course-inner { width:100%; height:100%; max-width:1740px; margin:0 auto; padding:calc(var(--topbar-h) + 12px) clamp(120px,8.8vw,148px) 28px clamp(24px,3.8vw,72px); display:grid; grid-template-columns:minmax(250px,.68fr) minmax(460px,1.62fr); align-items:center; gap:clamp(28px,3.6vw,60px); }
+    .curr-course-text { will-change:transform,opacity; margin-top:clamp(-84px,-7.5vh,-38px); }
+    .curr-course-visual-wrap { position:relative; width:100%; height:clamp(360px,74vh,700px); padding-left:clamp(18px,2.2vw,36px); display:flex; align-items:center; justify-content:center; will-change:transform,opacity; perspective:1400px; }
     .curr-course-media-box { position:relative; width:100%; height:100%; border-radius:24px; overflow:hidden; background:#fff; box-shadow:0 30px 70px rgba(15,23,42,.14),0 8px 22px rgba(15,23,42,.06); border:1px solid rgba(15,23,42,.06); }
 
     .c3d-scene { position:relative; width:100%; height:100%; perspective:1400px; display:flex; align-items:center; justify-content:center; }
@@ -233,7 +232,7 @@
     .stage-arrow:hover { background:#FF6B00; border-color:#FF6B00; transform:translateY(-50%) scale(1.08); }
     .stage-arrow.hud-hidden { opacity:0; pointer-events:none; }
 
-    /* 캠퍼스 아코디언 (제목 옆 주황색 화살표 제거), 상세 모달, 1:1 상담신청 (세로 1/5 축소 + 상하 여백), 공통 UI & 관리자 */
+    /* 캠퍼스 아코디언, 상세 모달, 1:1 상담신청, 공통 UI & 관리자 */
     .main-viewport { width:100%; min-height:100vh; transition:opacity .35s var(--ease-smooth); }
     .subpage-top-offset { padding-top:var(--topbar-h); }
     .subpage-generous-bottom { padding-bottom:240px!important; }
@@ -308,8 +307,8 @@
       .phil-ceo-grid { grid-template-columns:1fr; grid-template-rows:auto auto auto; gap:16px; padding-top:16px; }
       .phil-ceo-text-col { grid-column:auto; grid-row:auto; max-height:none; overflow:visible; }
       .phil-ceo-sign-row { grid-column:auto; grid-row:auto; }
-      .phil-ceo-portrait-col { grid-column:auto; grid-row:auto; height:auto; }
-      .phil-ceo-portrait-img { height:260px; max-width:280px; border-radius:16px; }
+      .phil-ceo-portrait-col { grid-column:auto; grid-row:auto; height:auto; justify-content:center; }
+      .phil-ceo-portrait-img { height:320px; min-height:0; max-width:340px; border-radius:16px; }
       .phil-history-right-shift { justify-content:flex-start; padding-right:0; }
       .phil-history-timeline-wrap { max-width:none; }
       .hof-temple-inner { padding-right:0; }
@@ -323,7 +322,8 @@
       .side-floating-nav { display:none!important; }
       .curr-overview-content { padding:0 24px; }
       .curr-course-inner { grid-template-columns:1fr; padding:calc(var(--topbar-h) + 12px) 18px 36px; gap:16px; align-content:center; }
-      .curr-course-visual-wrap { height:clamp(300px,48vh,440px); }
+      .curr-course-text { margin-top:0; }
+      .curr-course-visual-wrap { height:clamp(300px,48vh,440px); padding-left:0; }
       .c3d-board { transform:none!important; padding:14px; }
       .adm-fixed-left-block { top:82px; left:20px; max-width:calc(100vw - 40px); }
       .adm-right-step-dock { top:auto!important; bottom:28px; left:20px; right:20px; width:auto; transform:none!important; }
@@ -350,7 +350,7 @@
 
   <!-- 이미지 확대 모달 -->
   <div id="imageZoomModal" class="fixed inset-0 z-[380] bg-black/90 hidden items-center justify-center p-6 md:p-12" onclick="closeZoomModal()">
-    <button onclick="closeZoomModal()" class="absolute top-6 right-8 w-12 h-12 rounded-full bg-white/10 hover:bg-neutral-700 text-white text-xl flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" onclick="closeZoomModal()" class="absolute top-6 right-8 w-12 h-12 rounded-full bg-white/10 hover:bg-neutral-700 text-white text-xl flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     <div class="max-w-6xl max-h-[88vh] relative flex flex-col items-center" onclick="event.stopPropagation()">
       <img id="zoomedModalImg" src="" alt="확대 이미지" class="max-w-full max-h-[82vh] object-contain shadow-2xl border border-white/15" />
       <p class="text-white/70 text-xs mt-3">이미지를 클릭하여 확대되었습니다. 닫으려면 바깥 영역이나 X 버튼을 누르세요.</p>
@@ -408,11 +408,11 @@
     <div class="bg-neutral-900 text-white w-full max-w-lg rounded-2xl border-2 border-[#FF6B00] p-6 shadow-2xl space-y-5" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between border-b border-neutral-700 pb-3">
         <h3 id="sectionDesignModalTitle" class="text-base font-extrabold text-[#FFB800]">섹션 디자인 및 배경 설정</h3>
-        <button onclick="closeSectionDesignModal()" class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="closeSectionDesignModal()" class="w-8 h-8 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="sectionDesignModalBody" class="space-y-4 text-xs"></div>
       <div class="flex justify-end gap-2 pt-3 border-t border-neutral-700">
-        <button onclick="closeSectionDesignModal()" class="px-5 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg text-xs">확인 및 실시간 저장</button>
+        <button type="button" onclick="closeSectionDesignModal()" class="px-5 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg text-xs cursor-pointer">확인 및 실시간 저장</button>
       </div>
     </div>
   </div>
@@ -426,24 +426,24 @@
         <span id="cloudSyncBadge" class="ml-2 px-2.5 py-0.5 bg-black/85 text-emerald-400 rounded-full text-[11px] font-bold">🟢 클라우드 실시간 연동됨</span>
       </div>
       <div class="flex items-center gap-1.5" onmousedown="event.stopPropagation()">
-        <button onclick="snapToolbarPosition('top')" class="px-2 py-0.5 bg-black/80 text-white rounded text-[11px] hover:bg-black">상단위치</button>
-        <button onclick="snapToolbarPosition('bottom')" class="px-2 py-0.5 bg-black/80 text-white rounded text-[11px] hover:bg-black">하단위치</button>
-        <button onclick="toggleToolbarCollapse()" id="collapseToolbarBtn" class="px-2.5 py-0.5 bg-white text-black font-extrabold rounded text-[11px] hover:bg-neutral-200">접기</button>
+        <button type="button" onclick="snapToolbarPosition('top')" class="px-2 py-0.5 bg-black/80 text-white rounded text-[11px] hover:bg-black cursor-pointer">상단위치</button>
+        <button type="button" onclick="snapToolbarPosition('bottom')" class="px-2 py-0.5 bg-black/80 text-white rounded text-[11px] hover:bg-black cursor-pointer">하단위치</button>
+        <button type="button" onclick="toggleToolbarCollapse()" id="collapseToolbarBtn" class="px-2.5 py-0.5 bg-white text-black font-extrabold rounded text-[11px] hover:bg-neutral-200 cursor-pointer">접기</button>
       </div>
     </div>
 
     <div id="adminToolbarBody" class="p-3 flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-700 pb-2">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="toggleEditModeBtn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-pen-to-square"></i> <span id="editModeLabel">편집모드 ON</span></button>
-          <button onclick="toggleBookStudioPanel()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-book-open"></i> 3D 책장 설정</button>
-          <button onclick="togglePhilStudioPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-building-columns"></i> 학원소개 설정</button>
-          <button onclick="toggleCurrStudioPanel()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-layer-group"></i> 커리큘럼 쇼룸 설정</button>
-          <button onclick="toggleAdmStudioPanel()" class="px-3 py-1.5 rounded-lg bg-violet-400 hover:bg-violet-300 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-sliders"></i> 입학절차 슬라이드 설정</button>
+          <button type="button" id="toggleEditModeBtn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-pen-to-square"></i> <span id="editModeLabel">편집모드 ON</span></button>
+          <button type="button" onclick="toggleBookStudioPanel()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-book-open"></i> 3D 책장 설정</button>
+          <button type="button" onclick="togglePhilStudioPanel()" class="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-building-columns"></i> 학원소개 설정</button>
+          <button type="button" onclick="toggleCurrStudioPanel()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-layer-group"></i> 커리큘럼 쇼룸 설정</button>
+          <button type="button" onclick="toggleAdmStudioPanel()" class="px-3 py-1.5 rounded-lg bg-violet-400 hover:bg-violet-300 text-black font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"><i class="fa-solid fa-sliders"></i> 입학절차 슬라이드 설정</button>
           <div class="flex items-center gap-1 bg-neutral-800 px-2 py-1 rounded-lg border border-neutral-600">
-            <button onclick="undoAction()" class="px-2 py-1 hover:bg-[#FF6B00] rounded font-bold flex items-center gap-1 transition" title="작업 취소 (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i> 취소</button>
+            <button type="button" onclick="undoAction()" class="px-2 py-1 hover:bg-[#FF6B00] rounded font-bold flex items-center gap-1 transition cursor-pointer" title="작업 취소 (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i> 취소</button>
             <span class="text-neutral-600">|</span>
-            <button onclick="redoAction()" class="px-2 py-1 hover:bg-[#FF6B00] rounded font-bold flex items-center gap-1 transition" title="다시 실행 (Ctrl+Y)">재실행 <i class="fa-solid fa-rotate-right"></i></button>
+            <button type="button" onclick="redoAction()" class="px-2 py-1 hover:bg-[#FF6B00] rounded font-bold flex items-center gap-1 transition cursor-pointer" title="다시 실행 (Ctrl+Y)">재실행 <i class="fa-solid fa-rotate-right"></i></button>
           </div>
           <div class="flex items-center gap-1 bg-neutral-800 px-2.5 py-1.5 rounded-lg border border-orange-500/50">
             <i class="fa-solid fa-door-open text-orange-400"></i>
@@ -455,11 +455,11 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="saveAllChanges(false)" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold transition flex items-center gap-1 shadow cursor-pointer"><i class="fa-solid fa-cloud-arrow-up"></i> 전체 저장</button>
-          <button onclick="forcePullFromCloud()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-bold transition text-white cursor-pointer"><i class="fa-solid fa-cloud-arrow-down"></i> DB 불러오기</button>
-          <button onclick="exportDataJson()" class="px-2.5 py-1.5 rounded-lg bg-neutral-700 hover:bg-neutral-600 transition cursor-pointer"><i class="fa-solid fa-download"></i> 백업</button>
-          <button onclick="resetToDefault()" class="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-red-700 transition text-neutral-300 hover:text-white cursor-pointer"><i class="fa-solid fa-trash-can"></i> 초기화</button>
-          <button onclick="adminLogout()" class="px-2.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-neutral-300 hover:text-white cursor-pointer">로그아웃</button>
+          <button type="button" onclick="saveAllChanges(false)" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold transition flex items-center gap-1 shadow cursor-pointer"><i class="fa-solid fa-cloud-arrow-up"></i> 전체 저장</button>
+          <button type="button" onclick="forcePullFromCloud()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 font-bold transition text-white cursor-pointer"><i class="fa-solid fa-cloud-arrow-down"></i> DB 불러오기</button>
+          <button type="button" onclick="exportDataJson()" class="px-2.5 py-1.5 rounded-lg bg-neutral-700 hover:bg-neutral-600 transition cursor-pointer"><i class="fa-solid fa-download"></i> 백업</button>
+          <button type="button" onclick="resetToDefault()" class="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-red-700 transition text-neutral-300 hover:text-white cursor-pointer"><i class="fa-solid fa-trash-can"></i> 초기화</button>
+          <button type="button" onclick="adminLogout()" class="px-2.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-neutral-300 hover:text-white cursor-pointer">로그아웃</button>
         </div>
       </div>
 
@@ -473,7 +473,7 @@
             <option value="'Do Hyeon', sans-serif">7. 배민 도현체</option><option value="'Jua', sans-serif">8. 배민 주아체</option>
             <option value="'Black Han Sans', sans-serif">9. 블랙한산스</option><option value="'Cormorant Garamond', 'Noto Serif KR', serif">10. 코모란트</option>
           </select>
-          <button onclick="resetAllIndividualFonts()" class="px-2 py-1 bg-neutral-700 hover:bg-orange-600 text-[11px] rounded text-neutral-200 hover:text-white transition">전체통일</button>
+          <button type="button" onclick="resetAllIndividualFonts()" class="px-2 py-1 bg-neutral-700 hover:bg-orange-600 text-[11px] rounded text-neutral-200 hover:text-white transition cursor-pointer">전체통일</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 bg-neutral-800 px-3 py-1.5 rounded-lg border border-emerald-500/50">
@@ -486,23 +486,23 @@
             <option value="'Do Hyeon', sans-serif">배민 도현체</option><option value="'Jua', sans-serif">배민 주아체</option>
             <option value="'Black Han Sans', sans-serif">블랙한산스</option><option value="'Cormorant Garamond', 'Noto Serif KR', serif">Cormorant</option>
           </select>
-          <button onclick="toggleSelectedBold()" class="px-2 py-1 bg-neutral-900 hover:bg-orange-600 rounded font-extrabold border border-neutral-700">B</button>
-          <button onclick="changeSelectedFontSize(-1)" class="px-2 py-1 bg-neutral-900 hover:bg-orange-600 rounded font-bold border border-neutral-700">A-</button>
+          <button type="button" onclick="toggleSelectedBold()" class="px-2 py-1 bg-neutral-900 hover:bg-orange-600 rounded font-extrabold border border-neutral-700 cursor-pointer">B</button>
+          <button type="button" onclick="changeSelectedFontSize(-1)" class="px-2 py-1 bg-neutral-900 hover:bg-orange-600 rounded font-bold border border-neutral-700 cursor-pointer">A-</button>
           <input type="number" id="directFontSizeInput" placeholder="px" onchange="setDirectFontSize(this.value)" class="w-14 bg-neutral-900 text-white text-center py-0.5 rounded border border-neutral-700 text-xs" />
-          <button onclick="changeSelectedFontSize(1)" class="px-2 py-1 bg-neutral-900 hover:bg-orange-600 rounded font-bold border border-neutral-700">A+</button>
+          <button type="button" onclick="changeSelectedFontSize(1)" class="px-2 py-1 bg-neutral-900 hover:bg-orange-600 rounded font-bold border border-neutral-700 cursor-pointer">A+</button>
           <label class="flex items-center gap-1 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-700 cursor-pointer"><span class="text-[10px] text-neutral-300">글자색</span><input type="color" id="inlineColorPicker" value="#FF6B00" oninput="changeSelectedColor(this.value)" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0" /></label>
           <label class="flex items-center gap-1 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-700 cursor-pointer"><span class="text-[10px] text-neutral-300">배경색</span><input type="color" id="inlineBgColorPicker" value="#000000" oninput="changeSelectedBgColor(this.value)" class="w-4 h-4 rounded cursor-pointer bg-transparent border-0" /></label>
-          <button onclick="clearSelectedBgColor()" class="px-1.5 py-1 bg-neutral-900 hover:bg-neutral-700 rounded border border-neutral-700 text-[10px]">배경투명</button>
+          <button type="button" onclick="clearSelectedBgColor()" class="px-1.5 py-1 bg-neutral-900 hover:bg-neutral-700 rounded border border-neutral-700 text-[10px] cursor-pointer">배경투명</button>
           <div class="flex items-center bg-neutral-900 rounded border border-neutral-700 overflow-hidden">
-            <button onclick="changeSelectedTextAlign('left')" class="px-2 py-1 hover:bg-orange-600"><i class="fa-solid fa-align-left"></i></button>
-            <button onclick="changeSelectedTextAlign('center')" class="px-2 py-1 hover:bg-orange-600"><i class="fa-solid fa-align-center"></i></button>
-            <button onclick="changeSelectedTextAlign('right')" class="px-2 py-1 hover:bg-orange-600"><i class="fa-solid fa-align-right"></i></button>
+            <button type="button" onclick="changeSelectedTextAlign('left')" class="px-2 py-1 hover:bg-orange-600 cursor-pointer"><i class="fa-solid fa-align-left"></i></button>
+            <button type="button" onclick="changeSelectedTextAlign('center')" class="px-2 py-1 hover:bg-orange-600 cursor-pointer"><i class="fa-solid fa-align-center"></i></button>
+            <button type="button" onclick="changeSelectedTextAlign('right')" class="px-2 py-1 hover:bg-orange-600 cursor-pointer"><i class="fa-solid fa-align-right"></i></button>
           </div>
-          <button onclick="changeSelectedLetterSpacing(-0.02)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px]">자간-</button>
-          <button onclick="changeSelectedLetterSpacing(0.02)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px]">자간+</button>
-          <button onclick="changeSelectedLineHeight(-0.1)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px]">행간-</button>
-          <button onclick="changeSelectedLineHeight(0.1)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px]">행간+</button>
-          <button onclick="resetSelectedElementStyle()" class="px-2 py-1 bg-neutral-700 hover:bg-red-600 rounded text-[10px] text-neutral-200 hover:text-white">서식초기화</button>
+          <button type="button" onclick="changeSelectedLetterSpacing(-0.02)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px] cursor-pointer">자간-</button>
+          <button type="button" onclick="changeSelectedLetterSpacing(0.02)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px] cursor-pointer">자간+</button>
+          <button type="button" onclick="changeSelectedLineHeight(-0.1)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px] cursor-pointer">행간-</button>
+          <button type="button" onclick="changeSelectedLineHeight(0.1)" class="px-1.5 py-1 bg-neutral-900 hover:bg-orange-600 rounded border border-neutral-700 text-[10px] cursor-pointer">행간+</button>
+          <button type="button" onclick="resetSelectedElementStyle()" class="px-2 py-1 bg-neutral-700 hover:bg-red-600 rounded text-[10px] text-neutral-200 hover:text-white cursor-pointer">서식초기화</button>
         </div>
       </div>
     </div>
@@ -512,7 +512,7 @@
   <aside id="bookStudioPanel" class="admin-studio-panel hidden space-y-4 text-xs">
     <div class="flex items-center justify-between border-b border-white/15 pb-3">
       <div><h3 class="text-sm font-extrabold text-[#FFB800]"><i class="fa-solid fa-book-open-reader mr-1.5"></i>3D 책장 (히어로 · 학습목표 1~4)</h3><p class="text-[11px] text-neutral-400 mt-0.5">책장별 바깥 배경·내부색·동영상/사진 링크 설정</p></div>
-      <button onclick="toggleBookStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" onclick="toggleBookStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="space-y-1.5"><label class="font-bold text-neutral-300 block">편집할 책장 선택 (1쪽 히어로 · 2~5쪽 학습목표)</label><div id="studioSpreadTabs" class="grid grid-cols-5 gap-1"></div></div>
     <div class="bg-amber-500/10 rounded-xl p-3 space-y-2.5 border border-amber-500/40">
@@ -529,13 +529,13 @@
       <div>
         <span class="text-[10px] text-neutral-300 block mb-1">바깥 배경 빠른 컬러 프리셋</span>
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="applyOuterBgPreset('#EDE8E0','#D6CEC2')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#EDE8E0,#D6CEC2)" title="웜 베이지"></button>
-          <button onclick="applyOuterBgPreset('#FFF2E6','#FFD8B5')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#FFF2E6,#FFD8B5)" title="소프트 피치"></button>
-          <button onclick="applyOuterBgPreset('#EBF2FF','#CFE0FF')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#EBF2FF,#CFE0FF)" title="라이트 스카이"></button>
-          <button onclick="applyOuterBgPreset('#F1F5F9','#E2E8F0')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#F1F5F9,#E2E8F0)" title="클린 실버"></button>
-          <button onclick="applyOuterBgPreset('#1F1D24','#09090D')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#1F1D24,#09090D)" title="럭셔리 다크"></button>
-          <button onclick="applyOuterBgPreset('#064E3B','#022C22')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#064E3B,#022C22)" title="딥 에메랄드"></button>
-          <button onclick="applyOuterBgPreset('#1E3A8A','#0F172A')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#1E3A8A,#0F172A)" title="미드나잇 네이비"></button>
+          <button type="button" onclick="applyOuterBgPreset('#EDE8E0','#D6CEC2')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#EDE8E0,#D6CEC2)" title="웜 베이지"></button>
+          <button type="button" onclick="applyOuterBgPreset('#FFF2E6','#FFD8B5')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#FFF2E6,#FFD8B5)" title="소프트 피치"></button>
+          <button type="button" onclick="applyOuterBgPreset('#EBF2FF','#CFE0FF')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#EBF2FF,#CFE0FF)" title="라이트 스카이"></button>
+          <button type="button" onclick="applyOuterBgPreset('#F1F5F9','#E2E8F0')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#F1F5F9,#E2E8F0)" title="클린 실버"></button>
+          <button type="button" onclick="applyOuterBgPreset('#1F1D24','#09090D')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#1F1D24,#09090D)" title="럭셔리 다크"></button>
+          <button type="button" onclick="applyOuterBgPreset('#064E3B','#022C22')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#064E3B,#022C22)" title="딥 에메랄드"></button>
+          <button type="button" onclick="applyOuterBgPreset('#1E3A8A','#0F172A')" class="w-6 h-6 rounded-full border border-white/50 cursor-pointer" style="background:linear-gradient(135deg,#1E3A8A,#0F172A)" title="미드나잇 네이비"></button>
         </div>
       </div>
     </div>
@@ -558,7 +558,7 @@
   <aside id="philStudioPanel" class="admin-studio-panel hidden space-y-4 text-xs" style="border-color:#34D399;">
     <div class="flex items-center justify-between border-b border-white/15 pb-3">
       <div><h3 class="text-sm font-extrabold text-emerald-400"><i class="fa-solid fa-building-columns mr-1.5"></i>학원소개 쇼룸 초정밀 설정</h3><p class="text-[11px] text-neutral-400 mt-0.5">배경 사진/동영상 링크·전체 텍스트·명예전당(가로 10명) 편집</p></div>
-      <button onclick="togglePhilStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" onclick="togglePhilStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="philStudioTabs" class="grid grid-cols-3 gap-1"></div>
     <div id="philStudioControlsBody" class="space-y-3"></div>
@@ -568,7 +568,7 @@
   <aside id="currStudioPanel" class="admin-studio-panel hidden space-y-4 text-xs" style="border-color:#38BDF8;">
     <div class="flex items-center justify-between border-b border-white/15 pb-3">
       <div><h3 class="text-sm font-extrabold text-sky-400"><i class="fa-solid fa-layer-group mr-1.5"></i>커리큘럼 쇼룸 초정밀 설정</h3><p class="text-[11px] text-neutral-400 mt-0.5">전체보기·4대 커리큘럼 3D 로드맵·색상·순서·STEP 제어</p></div>
-      <button onclick="toggleCurrStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" onclick="toggleCurrStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="space-y-1.5">
       <div class="flex items-center justify-between">
@@ -584,7 +584,7 @@
   <aside id="admStudioPanel" class="admin-studio-panel hidden space-y-4 text-xs" style="border-color:#A78BFA;">
     <div class="flex items-center justify-between border-b border-white/15 pb-3">
       <div><h3 class="text-sm font-extrabold text-violet-300"><i class="fa-solid fa-sliders mr-1.5"></i>입학절차 커튼 쇼룸 설정</h3><p class="text-[11px] text-neutral-400 mt-0.5">단계별 배경 사진/동영상·어두움·포인트색·순서 실시간 제어</p></div>
-      <button onclick="toggleAdmStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      <button type="button" onclick="toggleAdmStudioPanel()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="space-y-1.5">
       <div class="flex items-center justify-between">
@@ -622,8 +622,8 @@
       <nav class="header-center-nav" id="topHorizontalNavList" aria-label="주요 메뉴"></nav>
 
       <div class="flex items-center gap-4 relative z-10">
-        <button onclick="openSectionDesignModal('topbar')" class="admin-only-control px-2.5 py-1 bg-neutral-900 text-[#FFB800] text-[10px] font-bold rounded border border-orange-500/40 cursor-pointer"><i class="fa-solid fa-palette mr-1"></i>상단바</button>
-        <button onclick="if(!isEditMode)navigateTo('consult')" class="quick-item flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+        <button type="button" onclick="openSectionDesignModal('topbar')" class="admin-only-control px-2.5 py-1 bg-neutral-900 text-[#FFB800] text-[10px] font-bold rounded border border-orange-500/40 cursor-pointer"><i class="fa-solid fa-palette mr-1"></i>상단바</button>
+        <button type="button" onclick="if(!isEditMode)navigateTo('consult')" class="quick-item flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
           <i class="fa-regular fa-bell text-xs"></i><span data-editable="true" data-path="branding.quick3">상담신청</span>
         </button>
       </div>
@@ -636,8 +636,8 @@
   <main id="mainViewport" class="main-viewport">
     <!-- 1. 홈: 3D 책장 스테이지 -->
     <div id="view-home" class="view-section">
-      <button id="bookArrowPrev" class="stage-arrow left-3" onclick="stepBookPage(-1)" title="이전 책장"><i class="fa-solid fa-chevron-left"></i></button>
-      <button id="bookArrowNext" class="stage-arrow right-3" onclick="stepBookPage(1)" title="다음 책장"><i class="fa-solid fa-chevron-right"></i></button>
+      <button type="button" id="bookArrowPrev" class="stage-arrow left-3" onclick="stepBookPage(-1)" title="이전 책장"><i class="fa-solid fa-chevron-left"></i></button>
+      <button type="button" id="bookArrowNext" class="stage-arrow right-3" onclick="stepBookPage(1)" title="다음 책장"><i class="fa-solid fa-chevron-right"></i></button>
       <section id="bookStage">
         <div id="stageBgStack">
           <div id="stageBgLayer-0" class="stage-bg-layer active"></div><div id="stageBgLayer-1" class="stage-bg-layer"></div>
@@ -668,7 +668,7 @@
       </section>
       <section id="phil-sec-history" class="phil-curtain-section">
         <div id="philHistoryBgSticky" class="phil-curtain-bg-sticky"></div>
-        <div class="phil-curtain-foreground"><div id="philHistoryForeground" class="max-w-[1440px] mx-auto"></div></div>
+        <div class="phil-curtain-foreground"><div id="philHistoryForeground" class="max-w-[1540px] mx-auto"></div></div>
       </section>
       <section id="phil-sec-honors" class="hof-temple-section"></section>
     </div>
@@ -825,7 +825,7 @@
     const DEFAULT_SUPABASE_URL = "https://ffwnvinumptkyqfweqnt.supabase.co";
     const EMBEDDED_SUPABASE_KEY = "sb_publishable_2lhZiBL6SSOIvZjWUE7WAA_64jh6-gN";
     const DB_ROW_ID = "topsecret_main_config";
-    const LOCAL_STORAGE_KEY = "topsecret_site_data_cloud_v24_final_polish";
+    const LOCAL_STORAGE_KEY = "topsecret_site_data_cloud_v26_layout";
     const $ = (id) => document.getElementById(id);
     const $$ = (sel) => document.querySelectorAll(sel);
     const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -1045,7 +1045,7 @@
         honorsRegionTitle: "ALL 1등급",
         honorsNoticeText: "전과목은 1등급은 단 1.2% 입니다.",
         _v22HonorsUpdated: true,
-        honorsWatermark: "TOP SECRET", honorsBgMedia: "", honorsBgImg: "", honorsDimOpacity: 0.12,
+        honorsBgMedia: "", honorsBgImg: "", honorsDimOpacity: 0.12,
         honorsSub: "탑씨크리트학원과 함께 꿈을 이룬 자랑스러운 학생들을 소개합니다.",
         honorsList: [
           mkHonor("ALL 1등급 · 명문대 합격", "서울대", "컴퓨터공학부", "불당고", "김O현", "합격"),
@@ -1156,17 +1156,80 @@
       if (t && last !== undefined) t[last] = v;
     }
 
+    // 외부 사진/동영상 링크 자동 보정 (GitHub /blob/, Google Drive, Dropbox, YouTube 포함)
+    function normalizeMediaUrl(url = "") {
+      let s = String(url || "").trim();
+      if (!s || s.startsWith("data:")) return s;
+      const ghBlob = s.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+      if (ghBlob) return `https://raw.githubusercontent.com/${ghBlob[1]}/${ghBlob[2]}/${ghBlob[3]}`;
+      const gdFile = s.match(/^https?:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i) || s.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([A-Za-z0-9_-]+)/i);
+      if (gdFile) return `https://lh3.googleusercontent.com/d/${gdFile[1]}`;
+      if (/^https?:\/\/(?:www\.)?dropbox\.com\//i.test(s)) {
+        if (/[?&]dl=0\b/i.test(s)) s = s.replace(/([?&])dl=0\b/i, "$1raw=1");
+        else if (!/[?&]raw=1\b/i.test(s)) s += (s.includes("?") ? "&" : "?") + "raw=1";
+      }
+      return s;
+    }
+
+    function getYoutubeEmbedId(url = "") {
+      const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
     function isVideoMediaUrl(url = "") {
-      const c = String(url || "").trim().toLowerCase();
+      const c = normalizeMediaUrl(url).toLowerCase();
       if (!c || c.startsWith("data:image")) return false;
-      return c.startsWith("data:video") || /\.(mp4|webm|ogg|mov|m4v)$/.test(c.split(/[?#]/)[0]);
+      return c.startsWith("data:video") || /\.(mp4|webm|ogg|mov|m4v)$/.test(c.split(/[?#]/)[0]) || /[?&](?:mime=video|format=mp4|type=video)/i.test(c);
     }
+
+    function handleMediaTagError(el, triedType, fallback) {
+      if (!el || el.dataset.fallbackApplied === "1") return;
+      const rawSrc = el.getAttribute("src") || "";
+      if (triedType === "image" && el.dataset.retriedVideo !== "1" && rawSrc && rawSrc !== fallback) {
+        const v = document.createElement("video");
+        v.src = rawSrc; v.className = el.className; v.style.cssText = el.style.cssText;
+        v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+        v.setAttribute("disablepictureinpicture", ""); v.setAttribute("disableremoteplayback", "");
+        v.setAttribute("controlslist", "nodownload nofullscreen noremoteplayback");
+        v.dataset.retriedVideo = "1";
+        v.onerror = () => handleMediaTagError(v, "video", fallback);
+        el.replaceWith(v);
+        v.play().catch(() => {});
+        return;
+      }
+      el.dataset.fallbackApplied = "1";
+      if (el.tagName === "VIDEO") {
+        const img = document.createElement("img");
+        img.src = fallback; img.className = el.className; img.style.cssText = el.style.cssText;
+        img.alt = "탑씨크리트학원 미디어"; img.dataset.fallbackApplied = "1";
+        el.replaceWith(img);
+      } else if (rawSrc !== fallback) {
+        el.src = fallback;
+      }
+    }
+
     function renderMediaTag(url, cls = "w-full h-full object-cover", styleStr = "", fallback = unsplash("1523240795612-9a054b0db644"), extraAttr = "") {
-      const src = String(url || "").trim() || fallback;
+      const src = normalizeMediaUrl(url) || fallback;
+      const safeSrc = src.replace(/"/g, "&quot;");
+      const safeFb = String(fallback || unsplash("1523240795612-9a054b0db644")).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const ytId = getYoutubeEmbedId(src);
+      if (ytId) {
+        return `<iframe class="${cls} pointer-events-none" style="border:0;transform:scale(1.18);${styleStr}" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&playsinline=1" allow="autoplay; encrypted-media" frameborder="0" ${extraAttr}></iframe>`;
+      }
       return isVideoMediaUrl(src)
-        ? `<video src="${src}" class="${cls}" style="${styleStr}" ${VIDEO_CLEAN_ATTRS} ${extraAttr} onerror="this.outerHTML='<img src=\\'${fallback}\\' class=\\'${cls}\\' style=\\'${styleStr}\\' />'"></video>`
-        : `<img src="${src}" class="${cls}" style="${styleStr}" ${extraAttr} alt="탑씨크리트학원 미디어" onerror="if(this.src!=='${fallback}')this.src='${fallback}';" />`;
+        ? `<video src="${safeSrc}" class="${cls}" style="${styleStr}" ${VIDEO_CLEAN_ATTRS} ${extraAttr} onerror="handleMediaTagError(this,'video','${safeFb}')"></video>`
+        : `<img src="${safeSrc}" class="${cls}" style="${styleStr}" ${extraAttr} alt="탑씨크리트학원 미디어" onerror="handleMediaTagError(this,'image','${safeFb}')" />`;
     }
+
+    function ensureAutoPlayVideos() {
+      $$("video").forEach(v => {
+        if (v.closest(".view-section.hidden") || v.classList.contains("hidden")) return;
+        v.muted = true; v.playsInline = true;
+        if (v.paused && v.getAttribute("src")) v.play().catch(() => {});
+      });
+    }
+
     function isLightHexColor(hex = "#141414") {
       let c = String(hex || "").replace("#", "").trim();
       if (c.length === 3) c = c.split("").map(x => x + x).join("");
@@ -1175,7 +1238,7 @@
       return !isNaN(r) && !isNaN(g) && !isNaN(b) && ((0.299 * r + 0.587 * g + 0.114 * b) / 255) > 0.62;
     }
 
-    // 이용약관 · 개인정보 취급방침 팝업 열기/닫기 (관리자 모드 직접 수정 및 DB 저장 연동)
+    // 이용약관 · 개인정보 취급방침 팝업 열기/닫기
     function openLegalModal(type = "terms") {
       const modal = $("legalPolicyModal"), titleEl = $("legalModalTitle"), bodyEl = $("legalModalBody"), badgeEl = $("legalModalBadge");
       if (!modal || !titleEl || !bodyEl) return;
@@ -1237,8 +1300,8 @@
           ...defSp, ...(saved.bookConfig.spreads[i] || {}), ...(i > 0 ? { mediaSide: "left" } : {})
         }));
       } else {
-        if (saved.bookConfig?.spreads?.[0]?.id === "hero") {
-          m.bookConfig.spreads[0] = { ...defaultSiteData.bookConfig.spreads[0], ...saved.bookConfig.spreads[0] };
+        if (saved.bookConfig?.spreads?.[0]) {
+          m.bookConfig.spreads[0] = { ...defaultSiteData.bookConfig.spreads[0], ...saved.bookConfig.spreads[0], id: "hero" };
         }
         const oldGoals = saved.philosophy?.goalItems;
         if (Array.isArray(oldGoals) && oldGoals.length) {
@@ -1256,12 +1319,21 @@
               };
             }
           }
+        } else if (Array.isArray(saved.bookConfig?.spreads)) {
+          for (let i = 1; i < TOTAL_BOOK_SPREADS; i++) {
+            const spOld = saved.bookConfig.spreads[i];
+            if (spOld) {
+              const savedMedia = String(spOld.media || spOld.heroMedia || "").trim();
+              if (savedMedia) m.bookConfig.spreads[i].media = savedMedia;
+              if (spOld.stageBgImg) m.bookConfig.spreads[i].stageBgImg = spOld.stageBgImg;
+            }
+          }
         }
       }
 
       const dp = defaultSiteData.philosophy, sp = saved.philosophy || {};
       m.philosophy = { ...dp, ...sp };
-      ["ceoImg","ceoEyebrow","missionEyebrow","missionTitle","missionSub","historyEyebrow","honorsSubTitle","honorsTitle","honorsWatermark"].forEach(k => { if (!m.philosophy[k]) m.philosophy[k] = dp[k]; });
+      ["ceoImg","ceoEyebrow","missionEyebrow","missionTitle","missionSub","historyEyebrow","honorsSubTitle","honorsTitle"].forEach(k => { if (!m.philosophy[k]) m.philosophy[k] = dp[k]; });
       if (!sp._v22HonorsUpdated) {
         if (!m.philosophy.honorsRegionTitle || stripHtml(m.philosophy.honorsRegionTitle) === "천안 · 아산 탑씨크리트") m.philosophy.honorsRegionTitle = dp.honorsRegionTitle;
         if (!m.philosophy.honorsNoticeText) m.philosophy.honorsNoticeText = dp.honorsNoticeText;
@@ -1292,6 +1364,11 @@
             boardData: it.boardData || (bType && DEFAULT_CURR_3D_BOARDS[bType] ? clone(DEFAULT_CURR_3D_BOARDS[bType]) : null),
             steps: Array.isArray(it.steps) && it.steps.length ? it.steps : [...di.steps]
           };
+        });
+      } else if (Array.isArray(svCurr?.items) && svCurr.items.length) {
+        m.curriculum.items = m.curriculum.items.map((di, i) => {
+          const matched = svCurr.items.find(x => stripHtml(x?.cat) === stripHtml(di.cat)) || svCurr.items[i];
+          return matched?.img ? { ...di, img: matched.img } : di;
         });
       }
       m.curriculum._v22Curr4Upgraded = true;
@@ -1343,7 +1420,12 @@
         } catch (e) { console.warn("클라우드 DB 조회 오류:", e); }
       }
       if (!loaded) {
-        for (const k of [LOCAL_STORAGE_KEY, "topsecret_site_data_cloud_v23_clean_zoom", "topsecret_site_data_cloud_v22_curr3d", "topsecret_site_data_cloud_v21_refined"]) {
+        const fallbackKeys = [
+          LOCAL_STORAGE_KEY, "topsecret_site_data_cloud_v25_verified", "topsecret_site_data_cloud_v24_final_polish",
+          "topsecret_site_data_cloud_v23_clean_zoom", "topsecret_site_data_cloud_v22_curr3d",
+          "topsecret_site_data_cloud_v21_refined", "topsecret_site_data_cloud_v20_unified_nav", "topsecret_site_data_cloud_v19_book_goals"
+        ];
+        for (const k of fallbackKeys) {
           const raw = localStorage.getItem(k);
           if (raw) { try { siteData = mergeWithDefaults(JSON.parse(raw)); break; } catch (e) {} }
         }
@@ -1421,24 +1503,29 @@
     function triggerImageChange(dataPath) {
       syncEditableElementsToData();
       const cur = getByPath(siteData, dataPath) || "", url = prompt("적용할 이미지 URL 주소를 입력하세요:", cur.startsWith("data:") ? "" : cur);
-      if (url?.trim()) { setByPath(siteData, dataPath, url.trim()); renderAll(); saveAllChanges(false); }
+      if (url?.trim()) { setByPath(siteData, dataPath, normalizeMediaUrl(url.trim())); renderAll(); saveAllChanges(false); }
     }
     function triggerMediaUrlChange(dataPath, label = "미디어", cb = null) {
       syncEditableElementsToData();
       const cur = String(getByPath(siteData, dataPath) || "");
-      const url = prompt(`[${label}]에 적용할 사진 URL 또는 동영상 링크(.mp4 / .webm 등)를 입력하세요:\n(예: 1s1.mp4 또는 https://...jpg / https://...mp4)`, cur.startsWith("data:") ? "" : cur);
-      if (url?.trim()) { setByPath(siteData, dataPath, url.trim()); if (cb) cb(url.trim()); renderAll(); saveAllChanges(false); }
+      const url = prompt(`[${label}]에 적용할 사진 URL 또는 동영상 링크(.mp4 / .webm / 유튜브 / GitHub / 구글드라이브 등)를 입력하세요:`, cur.startsWith("data:") ? "" : cur);
+      if (url?.trim()) {
+        const clean = normalizeMediaUrl(url.trim());
+        setByPath(siteData, dataPath, clean);
+        if (cb) cb(clean);
+        renderAll(); saveAllChanges(false);
+      }
     }
     const triggerLoginRightImageUpload = () => triggerImageFileUpload("loginPage.rightImg", false, () => { siteData.loginPage.rightMediaType = "image"; });
     function triggerLoginRightImageUrl() {
       syncEditableElementsToData();
       const cur = siteData.loginPage?.rightImg || "", url = prompt("로그인 우측 배너 이미지 URL을 입력하세요:", cur.startsWith("data:") ? "" : cur);
-      if (url?.trim()) { siteData.loginPage.rightMediaType = "image"; siteData.loginPage.rightImg = url.trim(); renderLoginPage(); saveAllChanges(false); }
+      if (url?.trim()) { siteData.loginPage.rightMediaType = "image"; siteData.loginPage.rightImg = normalizeMediaUrl(url.trim()); renderLoginPage(); saveAllChanges(false); }
     }
     function triggerLoginRightVideoChange() {
       syncEditableElementsToData();
       const url = prompt("적용할 동영상 파일명(예: 1s1.mp4) 또는 동영상 URL 주소를 입력하세요:", siteData.loginPage?.rightVideo || "1s1.mp4");
-      if (url?.trim()) { siteData.loginPage.rightMediaType = "video"; siteData.loginPage.rightVideo = url.trim(); renderLoginPage(); saveAllChanges(false); }
+      if (url?.trim()) { siteData.loginPage.rightMediaType = "video"; siteData.loginPage.rightVideo = normalizeMediaUrl(url.trim()); renderLoginPage(); saveAllChanges(false); }
     }
 
     function openSectionDesignModal(key) {
@@ -1446,12 +1533,12 @@
       const modal = $("sectionDesignModal"), titleEl = $("sectionDesignModalTitle"), bodyEl = $("sectionDesignModalBody");
       if (key === "topbar") {
         titleEl.textContent = "상단 고정바 배경 및 디자인 설정";
-        bodyEl.innerHTML = `<div class="space-y-3"><label class="block font-bold text-neutral-200">상단바 배경 색상 선택</label><div class="flex flex-wrap items-center gap-2"><button onclick="siteData.branding.topbarBgColor='';applyBrandingAndFont();scheduleAutoCloudSave();" class="px-3 py-1.5 bg-[#FF6B00] text-white font-bold rounded cursor-pointer">기본 화이트(반투명 블러)</button><button onclick="siteData.branding.topbarBgColor='#ffffff';applyBrandingAndFont();scheduleAutoCloudSave();" class="px-3 py-1.5 bg-neutral-700 hover:bg-neutral-600 rounded cursor-pointer">순백색 고정</button><input type="color" value="#ffffff" oninput="siteData.branding.topbarBgColor=this.value;applyBrandingAndFont();scheduleAutoCloudSave();" class="w-9 h-9 rounded cursor-pointer border-0" /></div></div>`;
+        bodyEl.innerHTML = `<div class="space-y-3"><label class="block font-bold text-neutral-200">상단바 배경 색상 선택</label><div class="flex flex-wrap items-center gap-2"><button type="button" onclick="siteData.branding.topbarBgColor='';applyBrandingAndFont();scheduleAutoCloudSave();" class="px-3 py-1.5 bg-[#FF6B00] text-white font-bold rounded cursor-pointer">기본 화이트(반투명 블러)</button><button type="button" onclick="siteData.branding.topbarBgColor='#ffffff';applyBrandingAndFont();scheduleAutoCloudSave();" class="px-3 py-1.5 bg-neutral-700 hover:bg-neutral-600 rounded cursor-pointer">순백색 고정</button><input type="color" value="#ffffff" oninput="siteData.branding.topbarBgColor=this.value;applyBrandingAndFont();scheduleAutoCloudSave();" class="w-9 h-9 rounded cursor-pointer border-0" /></div></div>`;
       } else {
         siteData.sectionDesigns = siteData.sectionDesigns || {};
         const sd = siteData.sectionDesigns[key] = siteData.sectionDesigns[key] || { bgColor: "#ffffff", bgImage: "" };
         titleEl.textContent = `[${key}] 섹션 배경 설정`;
-        bodyEl.innerHTML = `<div class="space-y-4"><div class="bg-neutral-800 p-3 rounded-xl flex items-center justify-between"><span class="font-bold">섹션 배경 색상</span><div class="flex items-center gap-2"><input type="color" value="${sd.bgColor || '#ffffff'}" oninput="siteData.sectionDesigns['${key}'].bgColor=this.value;applySectionDesigns();scheduleAutoCloudSave();" class="w-9 h-9 rounded cursor-pointer" /><button onclick="siteData.sectionDesigns['${key}'].bgColor='#ffffff';applySectionDesigns();scheduleAutoCloudSave();" class="px-2.5 py-1 bg-neutral-700 rounded cursor-pointer">흰색</button><button onclick="siteData.sectionDesigns['${key}'].bgColor='#141414';applySectionDesigns();scheduleAutoCloudSave();" class="px-2.5 py-1 bg-black rounded border border-neutral-600 cursor-pointer">검정</button></div></div><div class="bg-neutral-800 p-3 rounded-xl space-y-2"><span class="font-bold block">섹션 배경 사진 파일 설정</span><div class="flex gap-2"><button onclick="triggerImageFileUpload('sectionDesigns.${key}.bgImage',false,()=>applySectionDesigns())" class="flex-1 py-2.5 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg cursor-pointer">배경 사진파일 선택</button><button onclick="siteData.sectionDesigns['${key}'].bgImage='';applySectionDesigns();scheduleAutoCloudSave();" class="px-3 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg cursor-pointer">제거</button></div></div></div>`;
+        bodyEl.innerHTML = `<div class="space-y-4"><div class="bg-neutral-800 p-3 rounded-xl flex items-center justify-between"><span class="font-bold">섹션 배경 색상</span><div class="flex items-center gap-2"><input type="color" value="${sd.bgColor || '#ffffff'}" oninput="siteData.sectionDesigns['${key}'].bgColor=this.value;applySectionDesigns();scheduleAutoCloudSave();" class="w-9 h-9 rounded cursor-pointer" /><button type="button" onclick="siteData.sectionDesigns['${key}'].bgColor='#ffffff';applySectionDesigns();scheduleAutoCloudSave();" class="px-2.5 py-1 bg-neutral-700 rounded cursor-pointer">흰색</button><button type="button" onclick="siteData.sectionDesigns['${key}'].bgColor='#141414';applySectionDesigns();scheduleAutoCloudSave();" class="px-2.5 py-1 bg-black rounded border border-neutral-600 cursor-pointer">검정</button></div></div><div class="bg-neutral-800 p-3 rounded-xl space-y-2"><span class="font-bold block">섹션 배경 사진 파일 설정</span><div class="flex gap-2"><button type="button" onclick="triggerImageFileUpload('sectionDesigns.${key}.bgImage',false,()=>applySectionDesigns())" class="flex-1 py-2.5 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg cursor-pointer">배경 사진파일 선택</button><button type="button" onclick="siteData.sectionDesigns['${key}'].bgImage='';applySectionDesigns();scheduleAutoCloudSave();" class="px-3 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg cursor-pointer">제거</button></div></div></div>`;
       }
       modal.classList.remove("hidden"); modal.classList.add("flex");
     }
@@ -1520,11 +1607,12 @@
     function renderLoginPage() {
       const img = $("loginRightBannerImg"), vid = $("loginRightBannerVideo"), lp = siteData.loginPage || defaultSiteData.loginPage;
       if (lp.rightMediaType === "video" && lp.rightVideo) {
+        const vSrc = normalizeMediaUrl(lp.rightVideo);
         img?.classList.add("hidden");
-        if (vid) { vid.classList.remove("hidden"); if (vid.getAttribute("src") !== lp.rightVideo) vid.src = lp.rightVideo; vid.muted = true; vid.play().catch(() => {}); }
+        if (vid) { vid.classList.remove("hidden"); if (vid.getAttribute("src") !== vSrc) vid.src = vSrc; vid.muted = true; vid.play().catch(() => {}); }
       } else {
         if (vid) { vid.pause(); vid.classList.add("hidden"); }
-        if (img) { img.classList.remove("hidden"); img.src = lp.rightImg || defaultSiteData.loginPage.rightImg; }
+        if (img) { img.classList.remove("hidden"); img.src = normalizeMediaUrl(lp.rightImg) || defaultSiteData.loginPage.rightImg; }
       }
     }
 
@@ -1533,6 +1621,7 @@
       renderBookMain(); renderTopSecretPage(); renderCurriculumShowroom(); renderCampusRegionFilter(); renderCampusPageList();
       if (!$("campusDetailModal")?.classList.contains("hidden")) renderCampusDetail(currentDetailCampusId);
       renderAdmissionCurtain(); renderConsultPage(); renderLoginPage(); refreshViewBindings();
+      requestAnimationFrame(ensureAutoPlayVideos);
       if (isEditMode) {
         [["bookStudioPanel", syncBookStudioControls], ["philStudioPanel", syncPhilStudioControls], ["currStudioPanel", syncCurrStudioControls], ["admStudioPanel", syncAdmStudioControls]]
           .forEach(([id, fn]) => { if (!$(id)?.classList.contains("hidden")) fn(); });
@@ -1565,14 +1654,14 @@
         const textMode = b.useTextLogo || !b.sidebarLogo;
         img.style.display = textMode ? "none" : "block";
         fb.style.display = textMode ? "flex" : "none";
-        if (!textMode) img.src = b.sidebarLogo;
+        if (!textMode) img.src = normalizeMediaUrl(b.sidebarLogo);
       }
     }
 
     const toggleLogoTextMode = () => { siteData.branding.useTextLogo = !siteData.branding.useTextLogo; applyBrandingAndFont(); scheduleAutoCloudSave(); };
     function triggerSidebarLogoUrlChange() {
       const cur = siteData.branding.sidebarLogo || "", url = prompt("로고 이미지 URL을 입력하세요:", cur.startsWith("data:") ? "" : cur);
-      if (url?.trim()) { siteData.branding.sidebarLogo = url.trim(); siteData.branding.useTextLogo = false; applyBrandingAndFont(); saveAllChanges(false); }
+      if (url?.trim()) { siteData.branding.sidebarLogo = normalizeMediaUrl(url.trim()); siteData.branding.useTextLogo = false; applyBrandingAndFont(); saveAllChanges(false); }
     }
     const resizeSidebarLogo = (d) => { siteData.branding.logoWidth = clamp((siteData.branding.logoWidth || 240) + d, 80, 420); siteData.branding._v19TopbarCompact = true; applyBrandingAndFont(); scheduleAutoCloudSave(); };
     const changeGlobalFont = (f) => { siteData.branding.globalFont = f; document.documentElement.style.setProperty("--global-font", f); scheduleAutoCloudSave(); };
@@ -1616,13 +1705,22 @@
       if (s) s.innerHTML = `<option value="">지점 상세팝업 바로 열기</option>` + siteData.campuses.map((c, i) => `<option value="${i}">${i + 1}. ${stripHtml(c.name)}</option>`).join("");
     }
     function renderStaticBindings() {
-      $$("[data-path]").forEach(el => { const v = getByPath(siteData, el.getAttribute("data-path")); if (v !== undefined && typeof v !== "object") el.innerHTML = v; });
+      $$("[data-path]").forEach(el => {
+        if (el.hasAttribute("data-honor-indices")) return;
+        const v = getByPath(siteData, el.getAttribute("data-path"));
+        if (v !== undefined && typeof v !== "object") el.innerHTML = v;
+      });
     }
     function syncEditableElementsToData() {
       const seen = new Set();
-      if (currentSelectedEl && currentSelectedPath) { setByPath(siteData, currentSelectedPath, currentSelectedEl.innerHTML); seen.add(currentSelectedPath); }
+      if (currentSelectedEl && currentSelectedPath && !currentSelectedEl.hasAttribute("data-honor-indices")) {
+        setByPath(siteData, currentSelectedPath, currentSelectedEl.innerHTML);
+        seen.add(currentSelectedPath);
+      }
       $$("[data-path]").forEach(el => {
-        if (el.closest(".swiper-slide-duplicate")) return;
+        if (el.closest(".swiper-slide-duplicate") || el.hasAttribute("data-honor-indices")) return;
+        if (!bookSpread0SplitMode && (el.closest("#baseLeft") || el.closest("#bookLeaf-0 .leaf-front"))) return;
+        if (bookSpread0SplitMode && el.closest("#bookSpread0Unified")) return;
         const pm = el.closest("#campusDetailModal,#currDetailModal,#legalPolicyModal"), pv = el.closest(".view-section");
         if ((pm && pm.classList.contains("hidden")) || (pv && pv.classList.contains("hidden"))) return;
         const p = el.getAttribute("data-path");
@@ -1712,11 +1810,11 @@
       if (pushHistory) { try { history.pushState({ viewId, topSecretTab: currentTopSecretTab, curriculumCat: currentCurriculumCat, campusId: currentDetailCampusId }, "", buildHistoryUrl()); } catch (e) {} }
 
       if (viewId === "home") {
-        setTimeout(() => { updateShowroomChromes(); updateBook3D(bookRenderProgress, true); revealSpreadNow(currentBookSpreadIdx); }, 30);
+        setTimeout(() => { updateShowroomChromes(); updateBook3D(bookRenderProgress, true); revealSpreadNow(currentBookSpreadIdx); ensureAutoPlayVideos(); }, 30);
       } else if (viewId === "curriculum") {
-        renderCurriculumShowroom(); setTimeout(() => { updateShowroomChromes(); updateCurrShowroomVisuals(currRenderProgress, true); }, 30);
+        renderCurriculumShowroom(); setTimeout(() => { updateShowroomChromes(); updateCurrShowroomVisuals(currRenderProgress, true); ensureAutoPlayVideos(); }, 30);
       } else if (viewId === "admission") {
-        renderAdmissionCurtain(); setTimeout(() => { updateShowroomChromes(); updateAdmCurtainVisuals(admRenderProgress, true); }, 30);
+        renderAdmissionCurtain(); setTimeout(() => { updateShowroomChromes(); updateAdmCurtainVisuals(admRenderProgress, true); ensureAutoPlayVideos(); }, 30);
       } else {
         updateShowroomChromes();
         if (viewId === "campus") { renderCampusRegionFilter(); renderCampusPageList(); }
@@ -1724,7 +1822,7 @@
           philStageTarget = philStageRender = currentPhilStageIdx = philScrollTargetY = philScrollRenderY = 0;
           philDetentUntil = 0; philSmoothActive = false;
           renderTopSecretPage();
-          setTimeout(() => { triggerPhilCeoEntrance(); updatePhilosophyStageVisuals(0, true); updatePhilosophyLowerMotion(true); }, 30);
+          setTimeout(() => { triggerPhilCeoEntrance(); updatePhilosophyStageVisuals(0, true); updatePhilosophyLowerMotion(true); ensureAutoPlayVideos(); }, 30);
         }
         else if (viewId === "consult") renderConsultPage();
         else if (viewId === "login") renderLoginPage();
@@ -1752,22 +1850,19 @@
       }
     });
 // ================= 1) 메인 5장 3D 책장 엔진 =================
-    function getYoutubeEmbedId(url = "") {
-      const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : "";
-    }
-
     function buildHeroMediaTag(sp, role = "unified") {
-      const url = String(sp.heroMedia || "").trim() || unsplash("1497366216548-37526070297c", 1800);
+      const fb = unsplash("1497366216548-37526070297c", 1800);
+      const url = normalizeMediaUrl(sp.heroMedia) || fb;
+      const safeUrl = url.replace(/"/g, "&quot;");
       const ytId = getYoutubeEmbedId(url);
       if (ytId) {
-        return `<iframe data-hero-yt="${role}" class="book-hero-media-fit pointer-events-none" style="transform:scale(1.22);" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&playsinline=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+        return `<iframe data-hero-yt="${role}" class="book-hero-media-fit pointer-events-none" style="border:0;transform:scale(1.22);" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&playsinline=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
       }
       if (isVideoMediaUrl(url)) {
         if (role === "split") return `<canvas class="book-hero-media-fit book-hero-split-canvas" aria-hidden="true"></canvas>`;
-        return `<video id="bookHeroMasterVideo" src="${url}" class="book-hero-media-fit" ${VIDEO_CLEAN_ATTRS} onloadeddata="paintBookHeroSplitCanvases()" onerror="this.outerHTML='<img src=\\'${unsplash("1497366216548-37526070297c", 1800)}\\' class=\\'book-hero-media-fit\\' />'"></video>`;
+        return `<video id="bookHeroMasterVideo" src="${safeUrl}" class="book-hero-media-fit" ${VIDEO_CLEAN_ATTRS} onloadeddata="paintBookHeroSplitCanvases()" onerror="handleMediaTagError(this,'video','${fb}')"></video>`;
       }
-      return `<img src="${url}" class="book-hero-media-fit" alt="탑씨크리트학원 메인" onerror="this.src='${unsplash("1497366216548-37526070297c", 1800)}';" />`;
+      return `<img src="${safeUrl}" class="book-hero-media-fit" alt="탑씨크리트학원 메인" onerror="handleMediaTagError(this,'image','${fb}')" />`;
     }
 
     function paintBookHeroSplitCanvases() {
@@ -1824,7 +1919,7 @@
       const dt = e.dataTransfer;
       const droppedUrl = (dt?.getData("text/uri-list") || dt?.getData("text/plain") || "").trim().split("\n")[0];
       if (droppedUrl && (/^https?:\/\//i.test(droppedUrl) || /\.(mp4|webm|ogg|mov|m4v|jpg|jpeg|png|webp|gif)$/i.test(droppedUrl))) {
-        siteData.bookConfig.spreads[0].heroMedia = droppedUrl;
+        siteData.bookConfig.spreads[0].heroMedia = normalizeMediaUrl(droppedUrl);
         renderBookMain(); refreshViewBindings(); saveAllChanges(false);
         showToast("링크를 1쪽 화면 크기에 맞게 적용했습니다!");
       }
@@ -1926,6 +2021,7 @@
       renderBookSpread0Unified();
       bookSpread0SplitMode = false; activeRevealedSpreadIdx = -1;
       applyAllStageBgLayers(); updateBook3D(bookRenderProgress, true); updateShowroomChromes(); revealSpreadNow(currentBookSpreadIdx);
+      requestAnimationFrame(ensureAutoPlayVideos);
     }
 
     function applyAllStageBgLayers() {
@@ -1933,8 +2029,9 @@
       sps.forEach((sp, i) => {
         const l = $(`stageBgLayer-${i}`); if (!l || !sp) return;
         const c1 = sp.stageBg1 || "#1F1D24", c2 = sp.stageBg2 || "#09090D";
-        l.style.backgroundImage = sp.stageBgImg?.trim() ? `linear-gradient(135deg,rgba(0,0,0,.32),rgba(0,0,0,.48)),url('${sp.stageBgImg.trim()}')` : `radial-gradient(circle at 50% 40%,${c1} 0%,${c2} 100%)`;
-        l.style.backgroundColor = sp.stageBgImg?.trim() ? c1 : c2;
+        const bgImg = normalizeMediaUrl(sp.stageBgImg);
+        l.style.backgroundImage = bgImg ? `linear-gradient(135deg,rgba(0,0,0,.32),rgba(0,0,0,.48)),url('${bgImg}')` : `radial-gradient(circle at 50% 40%,${c1} 0%,${c2} 100%)`;
+        l.style.backgroundColor = bgImg ? c1 : c2;
       });
       if (currentViewId === "home") activateStageBgLayer(currentBookSpreadIdx);
     }
@@ -1977,7 +2074,7 @@
       if (nearest !== currentBookSpreadIdx || forceBg) {
         const changed = nearest !== currentBookSpreadIdx;
         currentBookSpreadIdx = nearest; activateStageBgLayer(nearest);
-        if (changed) revealSpreadNow(nearest);
+        if (changed) { revealSpreadNow(nearest); ensureAutoPlayVideos(); }
         if (isEditMode && !$("bookStudioPanel")?.classList.contains("hidden")) syncBookStudioControls();
       } else if (activeRevealedSpreadIdx !== nearest) revealSpreadNow(nearest);
     }
@@ -2017,7 +2114,7 @@
       const list = $("studioMediaList"); if (!list) return;
       const idx = currentBookSpreadIdx, sp = siteData.bookConfig.spreads[idx];
       const isHero = idx === 0, val = isHero ? sp.heroMedia : sp.media, path = isHero ? "bookConfig.spreads.0.heroMedia" : `bookConfig.spreads.${idx}.media`;
-      const isVid = isVideoMediaUrl(val);
+      const isVid = isVideoMediaUrl(val) || Boolean(getYoutubeEmbedId(val));
       list.innerHTML = `
         <div class="bg-black/45 p-2.5 rounded-lg border border-white/10 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -2033,7 +2130,7 @@
     function triggerBookOuterBgUrl() {
       const i = currentBookSpreadIdx, cur = siteData.bookConfig.spreads[i]?.stageBgImg || "";
       const next = prompt(`${i + 1}쪽 바깥 배경에 넣을 이미지 URL을 입력하세요:`, cur.startsWith("data:") ? "" : cur);
-      if (next?.trim()) { siteData.bookConfig.spreads[i].stageBgImg = next.trim(); applyAllStageBgLayers(); saveAllChanges(false); }
+      if (next?.trim()) { siteData.bookConfig.spreads[i].stageBgImg = normalizeMediaUrl(next.trim()); applyAllStageBgLayers(); saveAllChanges(false); }
     }
     const triggerBookOuterBgFile = () => triggerImageFileUpload(`bookConfig.spreads.${currentBookSpreadIdx}.stageBgImg`, false, () => applyAllStageBgLayers());
     const clearBookOuterBgImg = () => { siteData.bookConfig.spreads[currentBookSpreadIdx].stageBgImg = ""; applyAllStageBgLayers(); scheduleAutoCloudSave(); };
@@ -2351,6 +2448,7 @@
       const labels = [stripHtml(ov.navLabel || "전체보기"), ...items.map((it, i) => stripHtml(it.cat || it.title || `과정 ${i + 1}`))];
       nav.innerHTML = labels.map((l, si) => `<button type="button" onclick="jumpToCurrSlide(${si})" class="side-nav-pill ${si === currentCurrSlideIdx ? 'active' : ''}" data-curr-nav-idx="${si}">${l}</button>`).join("");
       renderDrawerMenus(); updateCurrShowroomVisuals(currRenderProgress, true); refreshViewBindings();
+      requestAnimationFrame(ensureAutoPlayVideos);
     }
 
     function updateCurrShowroomVisuals(progress, forceBg = false) {
@@ -2402,6 +2500,7 @@
       const show3d = it.use3dBoard !== false && it.boardType && DEFAULT_CURR_3D_BOARDS[it.boardType];
       body.innerHTML = `<div class="space-y-6"><div class="space-y-2 pr-10"><div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1 rounded-full text-xs font-extrabold text-white" style="background-color:${acc};">${stripHtml(it.cat)}</span><span class="px-3 py-1 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700">${stripHtml(it.badge)}</span></div><h2 data-editable="true" data-path="curriculum.items.${idx}.title" class="text-2xl md:text-3xl font-black text-neutral-900 pt-1">${it.title}</h2><p data-editable="true" data-path="curriculum.items.${idx}.sub" class="text-sm md:text-base font-bold" style="color:${acc};">${it.sub}</p><p data-editable="true" data-path="curriculum.items.${idx}.desc" class="text-xs md:text-sm text-neutral-600 leading-relaxed pt-1 whitespace-pre-line">${it.desc}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-xs md:text-sm font-bold text-neutral-800" data-editable="true" data-path="curriculum.items.${idx}.target">${it.target}</div><div class="bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-xs md:text-sm font-bold text-neutral-700" data-editable="true" data-path="curriculum.items.${idx}.method">${it.method}</div></div><div class="w-full ${show3d ? 'min-h-[440px]' : 'h-64 sm:h-80 rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100'}">${show3d ? buildCurr3dBoardHtml(it, idx) : renderMediaTag(it.img, "w-full h-full object-cover object-center")}</div><div class="space-y-3 pt-2"><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-neutral-900 tracking-wider uppercase">${stripHtml(siteData.curriculum?.roadmapLabel || '단계별 커리큘럼 로드맵')}</h3><button type="button" onclick="addCurriculumStep(${idx})" class="admin-only-control px-3 py-1 bg-neutral-900 text-white text-xs font-bold rounded cursor-pointer">+ STEP 추가</button></div><div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">${steps.map((st, si) => `<div class="bg-neutral-50 rounded-2xl border border-neutral-200 p-5 space-y-2.5"><div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded bg-neutral-900 text-white text-[10px] font-extrabold">STEP 0${si + 1}</span><button type="button" onclick="deleteCurriculumStep(${idx},${si})" class="admin-only-control px-2 py-0.5 bg-red-600 text-white text-[10px] rounded cursor-pointer">삭제</button></div><p data-editable="true" data-path="curriculum.items.${idx}.steps.${si}" class="text-xs md:text-sm font-bold text-neutral-800 leading-relaxed">${st}</p></div>`).join("")}</div></div><div class="pt-4 border-t border-neutral-200 flex justify-end"><button type="button" onclick="closeCurrDetailModal()" class="px-5 py-3 rounded-xl bg-neutral-200 hover:bg-neutral-300 text-neutral-800 text-xs md:text-sm font-bold cursor-pointer">닫기</button></div></div>`;
       modal.classList.remove("hidden"); modal.classList.add("flex"); refreshViewBindings();
+      requestAnimationFrame(ensureAutoPlayVideos);
     }
     const closeCurrDetailModal = () => { $("currDetailModal")?.classList.add("hidden"); $("currDetailModal")?.classList.remove("flex"); };
 
@@ -2416,12 +2515,12 @@
       const names = [stripHtml(ov.navLabel || "전체보기"), ...items.map((it, i) => stripHtml(it.cat || `과정${i + 1}`))];
       tabs.innerHTML = names.map((nm, si) => `<button type="button" onclick="jumpToCurrSlide(${si})" class="px-2.5 py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition ${si === currentCurrSlideIdx ? 'bg-sky-500 text-black font-extrabold' : 'bg-white/10 text-neutral-300 hover:bg-white/20'}">${si}. ${nm}</button>`).join("");
       if (currentCurrSlideIdx === 0) {
-        const vid = isVideoMediaUrl(ov.media), op = ov.overlayOpacity ?? 0.45;
+        const vid = isVideoMediaUrl(ov.media) || Boolean(getYoutubeEmbedId(ov.media)), op = ov.overlayOpacity ?? 0.45;
         body.innerHTML = `<div class="bg-sky-500/10 rounded-xl p-3 space-y-2.5 border border-sky-400/40"><div class="flex items-center justify-between"><span class="font-extrabold text-sky-300">0번. 전체보기 풀스크린 미디어</span><span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${vid ? 'bg-purple-600' : 'bg-sky-700'} text-white">${vid ? 'VIDEO' : 'IMAGE'}</span></div><div class="flex gap-1.5"><button type="button" onclick="triggerMediaUrlChange('curriculum.overview.media','전체보기 사진/동영상')" class="flex-1 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg cursor-pointer"><i class="fa-solid fa-link mr-1"></i>사진/동영상 링크 입력</button><button type="button" onclick="triggerImageFileUpload('curriculum.overview.media')" class="px-3 py-2 bg-neutral-700 hover:bg-neutral-600 text-white font-bold rounded-lg cursor-pointer">사진파일</button></div><div class="space-y-1 pt-1"><div class="flex justify-between text-[11px]"><span class="text-neutral-300 font-bold">배경 어두움 필터 농도</span><span id="currOvDimLabel" class="text-sky-300 font-extrabold">${Math.round(op * 100)}%</span></div><input type="range" min="0" max="0.85" step="0.05" value="${op}" oninput="updateCurrOverviewProp('overlayOpacity',parseFloat(this.value))" class="w-full accent-sky-400" /></div></div><div class="bg-white/5 rounded-xl p-3 space-y-2.5 border border-white/10"><span class="font-bold text-neutral-200 block">전체보기 색상 & 탭 이름</span><label class="block space-y-1"><span class="text-[10px] text-neutral-400">우측 메뉴 표시명</span><input type="text" value="${stripHtml(ov.navLabel || '전체보기')}" oninput="updateCurrOverviewProp('navLabel',this.value)" class="w-full px-2.5 py-1.5 rounded bg-black/50 border border-white/20 text-white text-xs font-bold" /></label><div class="grid grid-cols-3 gap-2">${[["배경색","bgColor","#14161B"],["글자색","textColor","#FFFFFF"],["포인트색","accentColor","#FF6B00"]].map(([l,k,d]) => `<label class="bg-black/40 p-2 rounded-lg flex flex-col items-center gap-1 cursor-pointer"><span class="text-[10px]">${l}</span><input type="color" value="${ov[k] || d}" oninput="updateCurrOverviewProp('${k}',this.value)" class="w-6 h-6 rounded border-0 bg-transparent cursor-pointer" /></label>`).join("")}</div></div>`;
       } else {
         const i = currentCurrSlideIdx - 1, it = items[i]; if (!it) return;
         const stLen = it.steps?.length || 0, has3d = Boolean(it.boardType && DEFAULT_CURR_3D_BOARDS[it.boardType]), on3d = it.use3dBoard !== false && has3d;
-        body.innerHTML = `<div class="bg-sky-500/10 rounded-xl p-3 space-y-2.5 border border-sky-400/40"><div class="flex items-center justify-between gap-2"><span class="font-extrabold text-sky-300 truncate">${currentCurrSlideIdx}번. ${stripHtml(it.cat)} 비주얼</span><span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${on3d ? 'bg-[#FF6B00]' : 'bg-sky-700'} text-white">${on3d ? '3D 보드' : 'MEDIA'}</span></div>${has3d ? `<div class="flex gap-1.5"><button type="button" onclick="updateCurrItemProp(${i},'use3dBoard',true)" class="flex-1 py-1.5 rounded font-bold text-[11px] cursor-pointer ${on3d ? 'bg-[#FF6B00] text-white' : 'bg-neutral-800 text-neutral-300'}">3D 입체 보드</button><button type="button" onclick="updateCurrItemProp(${i},'use3dBoard',false)" class="flex-1 py-1.5 rounded font-bold text-[11px] cursor-pointer ${!on3d ? 'bg-sky-500 text-black' : 'bg-neutral-800 text-neutral-300'}">사진/동영상 모드</button></div><p class="text-[10px] text-neutral-300">※ 3D 입체 보드 안의 모든 글자를 직접 클릭해 수정할 수 있습니다.</p>` : ''}${!on3d ? `<div class="flex gap-1.5"><button type="button" onclick="triggerMediaUrlChange('curriculum.items.${i}.img','${stripHtml(it.cat)} 사진/동영상')" class="flex-1 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg cursor-pointer"><i class="fa-solid fa-link mr-1"></i>사진/동영상 링크 입력</button><button type="button" onclick="triggerImageFileUpload('curriculum.items.${i}.img')" class="px-3 py-2 bg-neutral-700 hover:bg-neutral-600 text-white font-bold rounded-lg cursor-pointer">사진파일</button></div>` : ''}</div><div class="bg-white/5 rounded-xl p-3 space-y-2.5 border border-white/10"><span class="font-bold text-neutral-200 block">슬라이드 배경·글자·포인트 색상</span><div class="grid grid-cols-3 gap-2">${[["배경색","bgColor","#F6F7FA"],["글자색","textColor","#141414"],["포인트색","accentColor","#FF6B00"]].map(([l,k,d]) => `<label class="bg-black/40 p-2 rounded-lg flex flex-col items-center gap-1 cursor-pointer"><span class="text-[10px]">${l}</span><input type="color" value="${it[k] || d}" oninput="updateCurrItemProp(${i},'${k}',this.value)" class="w-6 h-6 rounded border-0 bg-transparent cursor-pointer" /></label>`).join("")}</div><div class="flex flex-wrap gap-1.5 pt-1"><button onclick="applyCurrColorPreset(${i},'#F6F7FA','#141414','#FF6B00')" class="px-2 py-1 rounded bg-white text-black text-[10px] font-bold cursor-pointer">화이트</button><button onclick="applyCurrColorPreset(${i},'#EEF4FF','#0F172A','#2563EB')" class="px-2 py-1 rounded bg-blue-100 text-blue-900 text-[10px] font-bold cursor-pointer">소프트블루</button><button onclick="applyCurrColorPreset(${i},'#FFF7ED','#1C1917','#EA580C')" class="px-2 py-1 rounded bg-orange-100 text-orange-900 text-[10px] font-bold cursor-pointer">웜크림</button><button onclick="applyCurrColorPreset(${i},'#111318','#FFFFFF','#FF6B00')" class="px-2 py-1 rounded bg-neutral-900 border border-white/30 text-white text-[10px] font-bold cursor-pointer">다크쇼룸</button></div></div><div class="bg-white/5 rounded-xl p-3 space-y-2 border border-white/10"><div class="flex items-center justify-between"><span class="font-bold text-neutral-200">상세 로드맵 (STEP ${stLen}개)</span><div class="flex gap-1"><button type="button" onclick="openCurrDetailModal(${i})" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold rounded cursor-pointer">모달 편집</button><button type="button" onclick="addCurriculumStep(${i})" class="px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white text-[10px] font-bold rounded cursor-pointer">+ STEP</button></div></div><div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/10"><button type="button" onclick="moveCurriculumItem(${i},-1)" class="flex-1 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold rounded cursor-pointer">◀ 앞으로</button><button type="button" onclick="moveCurriculumItem(${i},1)" class="flex-1 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold rounded cursor-pointer">뒤로 ▶</button><button type="button" onclick="deleteCurriculumItem(${i})" class="px-3 py-1.5 bg-red-600/85 hover:bg-red-600 text-white text-[11px] font-bold rounded cursor-pointer">과정 삭제</button></div></div>`;
+        body.innerHTML = `<div class="bg-sky-500/10 rounded-xl p-3 space-y-2.5 border border-sky-400/40"><div class="flex items-center justify-between gap-2"><span class="font-extrabold text-sky-300 truncate">${currentCurrSlideIdx}번. ${stripHtml(it.cat)} 비주얼</span><span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${on3d ? 'bg-[#FF6B00]' : 'bg-sky-700'} text-white">${on3d ? '3D 보드' : 'MEDIA'}</span></div>${has3d ? `<div class="flex gap-1.5"><button type="button" onclick="updateCurrItemProp(${i},'use3dBoard',true)" class="flex-1 py-1.5 rounded font-bold text-[11px] cursor-pointer ${on3d ? 'bg-[#FF6B00] text-white' : 'bg-neutral-800 text-neutral-300'}">3D 입체 보드</button><button type="button" onclick="updateCurrItemProp(${i},'use3dBoard',false)" class="flex-1 py-1.5 rounded font-bold text-[11px] cursor-pointer ${!on3d ? 'bg-sky-500 text-black' : 'bg-neutral-800 text-neutral-300'}">사진/동영상 모드</button></div><p class="text-[10px] text-neutral-300">※ 3D 입체 보드 안의 모든 글자를 직접 클릭해 수정할 수 있습니다.</p>` : ''}${!on3d ? `<div class="flex gap-1.5"><button type="button" onclick="triggerMediaUrlChange('curriculum.items.${i}.img','${stripHtml(it.cat)} 사진/동영상')" class="flex-1 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg cursor-pointer"><i class="fa-solid fa-link mr-1"></i>사진/동영상 링크 입력</button><button type="button" onclick="triggerImageFileUpload('curriculum.items.${i}.img')" class="px-3 py-2 bg-neutral-700 hover:bg-neutral-600 text-white font-bold rounded-lg cursor-pointer">사진파일</button></div>` : ''}</div><div class="bg-white/5 rounded-xl p-3 space-y-2.5 border border-white/10"><span class="font-bold text-neutral-200 block">슬라이드 배경·글자·포인트 색상</span><div class="grid grid-cols-3 gap-2">${[["배경색","bgColor","#F6F7FA"],["글자색","textColor","#141414"],["포인트색","accentColor","#FF6B00"]].map(([l,k,d]) => `<label class="bg-black/40 p-2 rounded-lg flex flex-col items-center gap-1 cursor-pointer"><span class="text-[10px]">${l}</span><input type="color" value="${it[k] || d}" oninput="updateCurrItemProp(${i},'${k}',this.value)" class="w-6 h-6 rounded border-0 bg-transparent cursor-pointer" /></label>`).join("")}</div><div class="flex flex-wrap gap-1.5 pt-1"><button type="button" onclick="applyCurrColorPreset(${i},'#F6F7FA','#141414','#FF6B00')" class="px-2 py-1 rounded bg-white text-black text-[10px] font-bold cursor-pointer">화이트</button><button type="button" onclick="applyCurrColorPreset(${i},'#EEF4FF','#0F172A','#2563EB')" class="px-2 py-1 rounded bg-blue-100 text-blue-900 text-[10px] font-bold cursor-pointer">소프트블루</button><button type="button" onclick="applyCurrColorPreset(${i},'#FFF7ED','#1C1917','#EA580C')" class="px-2 py-1 rounded bg-orange-100 text-orange-900 text-[10px] font-bold cursor-pointer">웜크림</button><button type="button" onclick="applyCurrColorPreset(${i},'#111318','#FFFFFF','#FF6B00')" class="px-2 py-1 rounded bg-neutral-900 border border-white/30 text-white text-[10px] font-bold cursor-pointer">다크쇼룸</button></div></div><div class="bg-white/5 rounded-xl p-3 space-y-2 border border-white/10"><div class="flex items-center justify-between"><span class="font-bold text-neutral-200">상세 로드맵 (STEP ${stLen}개)</span><div class="flex gap-1"><button type="button" onclick="openCurrDetailModal(${i})" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold rounded cursor-pointer">모달 편집</button><button type="button" onclick="addCurriculumStep(${i})" class="px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white text-[10px] font-bold rounded cursor-pointer">+ STEP</button></div></div><div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/10"><button type="button" onclick="moveCurriculumItem(${i},-1)" class="flex-1 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold rounded cursor-pointer">◀ 앞으로</button><button type="button" onclick="moveCurriculumItem(${i},1)" class="flex-1 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold rounded cursor-pointer">뒤로 ▶</button><button type="button" onclick="deleteCurriculumItem(${i})" class="px-3 py-1.5 bg-red-600/85 hover:bg-red-600 text-white text-[11px] font-bold rounded cursor-pointer">과정 삭제</button></div></div>`;
       }
     }
 
@@ -2473,6 +2572,7 @@
       cw.innerHTML = steps.map((st, i) => `<div class="adm-center-step-slide" data-adm-center="${i}"><p data-editable="true" data-path="admissionPage.steps.${i}.stepNum" class="text-xs md:text-base font-extrabold tracking-[0.28em] uppercase mb-2" style="color:${st.accentColor || '#FFB800'};">${st.stepNum || `STEP 0${i + 1}`}</p><h2 data-editable="true" data-path="admissionPage.steps.${i}.engTitle" class="font-black tracking-[0.06em] text-white uppercase drop-shadow-2xl leading-none" style="font-family:'Montserrat','Pretendard',sans-serif;font-size:clamp(34px,5.2vw,76px);">${st.engTitle || `STEP 0${i + 1}`}</h2></div>`).join("");
       if (nav) nav.innerHTML = steps.map((st, i) => `<button type="button" onclick="jumpToAdmStep(${i})" class="side-nav-pill ${i === currentAdmStepIdx ? 'active' : ''}" data-adm-nav-idx="${i}">${stripHtml(st.stepNum || `STEP 0${i + 1}`)}</button>`).join("");
       updateAdmGlassContent(currentAdmStepIdx, false); updateAdmCurtainVisuals(admRenderProgress, true); refreshViewBindings();
+      requestAnimationFrame(ensureAutoPlayVideos);
     }
 
     function updateAdmGlassContent(i, animate = true) {
@@ -2539,7 +2639,7 @@
       const steps = siteData.admissionPage?.steps || [], st = steps[currentAdmStepIdx];
       tabs.innerHTML = steps.map((_, i) => `<button type="button" onclick="jumpToAdmStep(${i})" class="px-2.5 py-1.5 rounded-lg font-bold text-[11px] cursor-pointer transition ${i === currentAdmStepIdx ? 'bg-violet-400 text-black font-extrabold' : 'bg-white/10 text-neutral-300 hover:bg-white/20'}">${i + 1}단계</button>`).join("");
       if (!st) return;
-      const vid = isVideoMediaUrl(st.media), dim = st.dimOpacity ?? 0.48;
+      const vid = isVideoMediaUrl(st.media) || Boolean(getYoutubeEmbedId(st.media)), dim = st.dimOpacity ?? 0.48;
       body.innerHTML = `<div class="bg-violet-500/10 rounded-xl p-3 space-y-2.5 border border-violet-400/40"><div class="flex items-center justify-between gap-2"><span class="font-extrabold text-violet-300">${currentAdmStepIdx + 1}단계 풀스크린 배경</span><span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${vid ? 'bg-purple-600' : 'bg-sky-700'} text-white">${vid ? 'VIDEO' : 'IMAGE'}</span></div><div class="flex gap-1.5"><button type="button" onclick="triggerMediaUrlChange('admissionPage.steps.${currentAdmStepIdx}.media','입학절차 ${currentAdmStepIdx + 1}단계 사진/동영상')" class="flex-1 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white font-bold rounded-lg cursor-pointer"><i class="fa-solid fa-link mr-1"></i>사진/동영상 링크 입력</button><button type="button" onclick="triggerImageFileUpload('admissionPage.steps.${currentAdmStepIdx}.media')" class="px-3 py-2 bg-neutral-700 hover:bg-neutral-600 text-white font-bold rounded-lg cursor-pointer">사진파일</button></div><div class="space-y-1 pt-1"><div class="flex justify-between text-[11px]"><span class="text-neutral-300 font-bold">배경 어두움 필터</span><span id="admDimValLabel" class="text-violet-300 font-extrabold">${Math.round(dim * 100)}%</span></div><input type="range" min="0.1" max="0.85" step="0.05" value="${dim}" oninput="updateAdmStepProp(${currentAdmStepIdx},'dimOpacity',parseFloat(this.value))" class="w-full accent-violet-400" /></div></div><div class="bg-white/5 rounded-xl p-3 space-y-2.5 border border-white/10"><div class="flex items-center justify-between"><span class="font-bold text-neutral-200">포인트(STEP 배지) 색상</span><input type="color" value="${st.accentColor || '#FFB800'}" oninput="updateAdmStepProp(${currentAdmStepIdx},'accentColor',this.value)" class="w-7 h-7 rounded border-0 bg-transparent cursor-pointer" /></div><p class="text-[11px] text-neutral-400 pt-1 border-t border-white/10">우측 이동바 및 계단식 설명 높이가 자동 정렬됩니다.</p></div><div class="flex items-center justify-between gap-1.5 pt-1"><button type="button" onclick="moveAdmissionStep(${currentAdmStepIdx},-1)" class="flex-1 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold rounded cursor-pointer">◀ 앞으로</button><button type="button" onclick="moveAdmissionStep(${currentAdmStepIdx},1)" class="flex-1 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold rounded cursor-pointer">뒤로 ▶</button><button type="button" onclick="deleteAdmissionStep(${currentAdmStepIdx})" class="px-3 py-1.5 bg-red-600/85 hover:bg-red-600 text-white text-[11px] font-bold rounded cursor-pointer">단계 삭제</button></div>`;
     }
     function updateAdmStepProp(i, k, v) { if (!siteData.admissionPage?.steps?.[i]) return; siteData.admissionPage.steps[i][k] = v; if (k === "dimOpacity" && $("admDimValLabel")) $("admDimValLabel").textContent = `${Math.round(v * 100)}%`; renderAdmissionCurtain(); scheduleAutoCloudSave(); }
@@ -2561,7 +2661,7 @@
       admTargetProgress = admRenderProgress = currentAdmStepIdx = Math.min(currentAdmStepIdx, siteData.admissionPage.steps.length - 1);
       renderAdmissionCurtain(); syncAdmStudioControls(); saveAllChanges(false);
     }
-// ================= 5) 학원소개 쇼룸 (대표 인사말 사진–밑줄 정렬 · 명예의 전당 부문 제목 직접 수정) =================
+// ================= 5) 학원소개 쇼룸 (대표 인사말 사진 확대·밀착 · 연혁 가로폭 1.5배 확장 · 명예의 전당 워터마크 삭제) =================
     function openTopSecretTab(tabKey = "greeting") {
       if (tabKey === "goal") return flipToBookPage(1);
       syncEditableElementsToData();
@@ -2637,9 +2737,10 @@
           .map(([k, fb]) => `<button type="button" data-phil-nav="${k}" onclick="scrollToPhilosophySection('${k}',true)" class="side-nav-pill ${k === philActiveSectionKey ? 'active' : ''}">${stripHtml(p.tabNames[k] || fb)}</button>`).join("");
       }
 
-      // 1. 대표 인사말 (사진 하단을 본문 밑줄과 같은 행 바닥에 정확히 정렬)
+      // 1. 대표 인사말 (텍스트 가로 축소 · 사진 텍스트 옆 밀착 & 2배 확대 · 본문 하단 밑줄 정렬)
       if ($("philCeoLayer")) {
         const ceoBg = String(p.ceoBgMedia || "").trim(), ceoDim = p.ceoDimOpacity ?? 0.78;
+        const ceoImgSrc = normalizeMediaUrl(p.ceoImg) || dp.ceoImg;
         $("philCeoLayer").innerHTML = `
           ${ceoBg ? `${renderMediaTag(ceoBg, "phil-layer-bg-media")}<div class="phil-layer-bg-dim" style="background:rgba(255,255,255,${ceoDim});"></div>` : ""}
           <div class="phil-ceo-grid">
@@ -2655,7 +2756,7 @@
               <span data-editable="true" data-path="philosophy.ceoSign" class="text-xs md:text-sm font-extrabold text-neutral-900">${p.ceoSign || '탑씨크리트 교육(주) 대표원장 드림'}</span>
             </div>
             <div class="phil-ceo-portrait-col phil-ceo-anim d3 group">
-              <img src="${p.ceoImg || dp.ceoImg}" alt="대표원장 프로필" class="phil-ceo-portrait-img shadow-2xl" />
+              <img src="${ceoImgSrc}" alt="대표원장 프로필" class="phil-ceo-portrait-img shadow-2xl" onerror="if(this.src!=='${dp.ceoImg}')this.src='${dp.ceoImg}';" />
               <div class="admin-only-control absolute top-4 right-4 z-30 flex-wrap gap-1.5 bg-neutral-900/90 p-2 rounded-xl border border-emerald-400/70 shadow-xl" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()">
                 <button type="button" onclick="triggerImageFileUpload('philosophy.ceoImg')" class="px-2.5 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded cursor-pointer">대표사진</button>
                 <button type="button" onclick="triggerMediaUrlChange('philosophy.ceoBgMedia','인사말 배경 사진/동영상')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded cursor-pointer">배경링크</button>
@@ -2681,16 +2782,16 @@
           </div>`;
       }
 
-      // 3. 연혁
+      // 3. 연혁 (우측 칼럼 lg:col-span-8 + 680px 폭으로 한 줄 출력 여유 확보)
       if ($("philHistoryBgSticky")) {
         const d = p.historyDimOpacity ?? 0.62;
         $("philHistoryBgSticky").innerHTML = `${renderMediaTag(p.historyBgMedia || dp.historyBgMedia, "phil-curtain-media")}<div class="phil-curtain-dim" style="background:linear-gradient(125deg,rgba(6,8,15,${Math.min(.92, d + .14).toFixed(2)}) 0%,rgba(6,8,15,${d.toFixed(2)}) 55%,rgba(6,8,15,${Math.min(.9, d + .1).toFixed(2)}) 100%);"></div><div class="phil-curtain-top-blend"></div>`;
       }
       if ($("philHistoryForeground")) {
-        $("philHistoryForeground").innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"><div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5"><span data-editable="true" data-path="philosophy.historyEyebrow" class="inline-block text-xs font-extrabold tracking-[0.24em] text-[#FFB800] uppercase">${p.historyEyebrow || 'OUR HISTORY'}</span><h2 data-editable="true" data-path="philosophy.historyTitle" class="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.14]">${p.historyTitle}</h2><p data-editable="true" data-path="philosophy.historySub" class="text-sm md:text-base text-white/80 leading-relaxed whitespace-pre-line max-w-md">${p.historySub}</p><div class="admin-only-control flex-wrap gap-2 pt-3" onpointerdown="event.stopPropagation()"><button type="button" onclick="addHistoryRow('top')" class="px-3.5 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded-lg cursor-pointer">+ 상단에 연혁 추가</button><button type="button" onclick="addHistoryRow('bottom')" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-lg border border-white/25 cursor-pointer">+ 하단에 연혁 추가</button><button type="button" onclick="triggerMediaUrlChange('philosophy.historyBgMedia','연혁 배경 사진/동영상')" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg cursor-pointer">배경 사진/영상 링크</button><button type="button" onclick="triggerImageFileUpload('philosophy.historyBgMedia')" class="px-3 py-2 bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold rounded-lg cursor-pointer">배경 파일</button></div></div><div class="lg:col-span-7 pt-2 phil-history-right-shift"><div class="phil-history-timeline-wrap">${(p.historyList || []).map((h, i) => `<div class="phil-history-year-block group"><span class="phil-history-node-dot"></span><div class="flex items-start justify-between gap-3"><div class="flex-1 min-w-0"><div data-editable="true" data-path="philosophy.historyList.${i}.year" class="text-[21px] md:text-[26px] font-black text-[#FFB800] group-hover:text-[#FF6B00] transition-colors tracking-tight leading-none mb-2">${h.year}</div><div class="flex items-baseline gap-3 md:gap-4"><span data-editable="true" data-path="philosophy.historyList.${i}.month" class="text-xs font-extrabold text-white shrink-0 min-w-[32px]">${h.month}</span><div class="flex-1 space-y-1 pb-2.5 border-b border-white/18"><h4 data-editable="true" data-path="philosophy.historyList.${i}.title" class="text-[13px] md:text-[14px] font-bold text-white leading-snug">${h.title}</h4><p data-editable="true" data-path="philosophy.historyList.${i}.content" class="text-[11px] md:text-xs text-white/80 leading-relaxed">${h.content}</p></div></div></div><div class="admin-only-control items-center gap-1 shrink-0 pt-1" onpointerdown="event.stopPropagation()"><button type="button" onclick="moveHistoryRow(${i},-1)" class="px-1.5 py-1 bg-white/15 text-white text-[11px] rounded hover:bg-white/25 cursor-pointer">▲</button><button type="button" onclick="moveHistoryRow(${i},1)" class="px-1.5 py-1 bg-white/15 text-white text-[11px] rounded hover:bg-white/25 cursor-pointer">▼</button><button type="button" onclick="deleteHistoryRow(${i})" class="px-2 py-1 bg-red-600 text-white text-[11px] font-bold rounded cursor-pointer">삭제</button></div></div></div>`).join("")}</div></div></div>`;
+        $("philHistoryForeground").innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"><div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5"><span data-editable="true" data-path="philosophy.historyEyebrow" class="inline-block text-xs font-extrabold tracking-[0.24em] text-[#FFB800] uppercase">${p.historyEyebrow || 'OUR HISTORY'}</span><h2 data-editable="true" data-path="philosophy.historyTitle" class="text-4xl md:text-6xl font-black text-white tracking-tight leading-[1.14]">${p.historyTitle}</h2><p data-editable="true" data-path="philosophy.historySub" class="text-sm md:text-base text-white/80 leading-relaxed whitespace-pre-line max-w-md">${p.historySub}</p><div class="admin-only-control flex-wrap gap-2 pt-3" onpointerdown="event.stopPropagation()"><button type="button" onclick="addHistoryRow('top')" class="px-3.5 py-2 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded-lg cursor-pointer">+ 상단에 연혁 추가</button><button type="button" onclick="addHistoryRow('bottom')" class="px-3.5 py-2 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-lg border border-white/25 cursor-pointer">+ 하단에 연혁 추가</button><button type="button" onclick="triggerMediaUrlChange('philosophy.historyBgMedia','연혁 배경 사진/동영상')" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg cursor-pointer">배경 사진/영상 링크</button><button type="button" onclick="triggerImageFileUpload('philosophy.historyBgMedia')" class="px-3 py-2 bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold rounded-lg cursor-pointer">배경 파일</button></div></div><div class="lg:col-span-8 pt-2 phil-history-right-shift"><div class="phil-history-timeline-wrap">${(p.historyList || []).map((h, i) => `<div class="phil-history-year-block group"><span class="phil-history-node-dot"></span><div class="flex items-start justify-between gap-3"><div class="flex-1 min-w-0"><div data-editable="true" data-path="philosophy.historyList.${i}.year" class="text-[21px] md:text-[26px] font-black text-[#FFB800] group-hover:text-[#FF6B00] transition-colors tracking-tight leading-none mb-2">${h.year}</div><div class="flex items-baseline gap-3 md:gap-4"><span data-editable="true" data-path="philosophy.historyList.${i}.month" class="text-xs font-extrabold text-white shrink-0 min-w-[32px]">${h.month}</span><div class="flex-1 space-y-1 pb-2.5 border-b border-white/18"><h4 data-editable="true" data-path="philosophy.historyList.${i}.title" class="text-[13px] md:text-[14px] font-bold text-white leading-snug">${h.title}</h4><p data-editable="true" data-path="philosophy.historyList.${i}.content" class="text-[11px] md:text-xs text-white/80 leading-relaxed">${h.content}</p></div></div></div><div class="admin-only-control items-center gap-1 shrink-0 pt-1" onpointerdown="event.stopPropagation()"><button type="button" onclick="moveHistoryRow(${i},-1)" class="px-1.5 py-1 bg-white/15 text-white text-[11px] rounded hover:bg-white/25 cursor-pointer">▲</button><button type="button" onclick="moveHistoryRow(${i},1)" class="px-1.5 py-1 bg-white/15 text-white text-[11px] rounded hover:bg-white/25 cursor-pointer">▼</button><button type="button" onclick="deleteHistoryRow(${i})" class="px-2 py-1 bg-red-600 text-white text-[11px] font-bold rounded cursor-pointer">삭제</button></div></div></div>`).join("")}</div></div></div>`;
       }
 
-      // 4. 명예의 전당 (부문 제목 클릭 즉시 직접 인라인 수정 가능 · 기둥 없음 · 가로 10명씩 배치)
+      // 4. 명예의 전당 (워터마크 제거 · 부문 제목 직접 수정 가능 · 기둥 없음 · 가로 10명씩 배치)
       const honSec = $("phil-sec-honors");
       if (honSec) {
         const order = [], groups = {};
@@ -2703,7 +2804,6 @@
         });
         honSec.innerHTML = `
           ${honBg ? `${renderMediaTag(honBg, "hof-temple-bg-media")}<div class="hof-temple-bg-veil" style="background:rgba(255,255,255,${hDim.toFixed(2)});"></div>` : ""}
-          <div data-editable="true" data-path="philosophy.honorsWatermark" class="hof-temple-watermark">${p.honorsWatermark || 'TOP SECRET'}</div>
           <div class="hof-temple-inner">
             <div class="hof-header-block">
               <p data-editable="true" data-path="philosophy.honorsSubTitle" class="hof-title-sub">${p.honorsSubTitle || '2026학년도 입시·정기평가 우수'}</p>
@@ -2719,7 +2819,7 @@
             </div>
             <div class="hof-cat-stack">
               ${order.map((cat, gi) => {
-                const escCat = cat.replace(/'/g, "\\'");
+                const escCat = cat.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
                 const indices = groups[cat].map(h => h.oi).join(",");
                 return `<div class="hof-col-block">
                   <div class="hof-cat-heading">
@@ -2754,6 +2854,7 @@
 
       setupPhilosophyObservers(); triggerPhilCeoEntrance();
       updatePhilosophyStageVisuals(philStageRender, true); updatePhilosophyLowerMotion(true); refreshViewBindings();
+      requestAnimationFrame(ensureAutoPlayVideos);
     }
 
     function updatePhilosophyStageVisuals(sp, force = false) {
@@ -2848,7 +2949,7 @@
         body.innerHTML = `
           <div class="bg-emerald-500/10 rounded-xl p-3 space-y-2 border border-emerald-400/40">
             <span class="font-extrabold text-emerald-300 block">명예의 전당 타이틀 · ALL 1등급 · 안내 문구</span>
-            ${[["상단 소제목","honorsSubTitle","2026학년도 입시·정기평가 우수"],["메인 제목","honorsTitle","명예의 전당"],["ALL 1등급 소제목","honorsRegionTitle","ALL 1등급"],["하단 안내 문구","honorsNoticeText","전과목은 1등급은 단 1.2% 입니다."],["배경 중앙 워터마크","honorsWatermark","TOP SECRET"]].map(([l,k,fb]) => `<label class="block space-y-1"><span class="text-[10px] text-neutral-400">${l}</span><input type="text" value="${stripHtml(p[k] || fb)}" oninput="updatePhilProp('${k}',this.value)" class="w-full px-2.5 py-1.5 rounded bg-black/50 border border-white/20 text-white text-xs font-bold" /></label>`).join("")}
+            ${[["상단 소제목","honorsSubTitle","2026학년도 입시·정기평가 우수"],["메인 제목","honorsTitle","명예의 전당"],["ALL 1등급 소제목","honorsRegionTitle","ALL 1등급"],["하단 안내 문구","honorsNoticeText","전과목은 1등급은 단 1.2% 입니다."]].map(([l,k,fb]) => `<label class="block space-y-1"><span class="text-[10px] text-neutral-400">${l}</span><input type="text" value="${stripHtml(p[k] || fb)}" oninput="updatePhilProp('${k}',this.value)" class="w-full px-2.5 py-1.5 rounded bg-black/50 border border-white/20 text-white text-xs font-bold" /></label>`).join("")}
             <p class="text-[10px] text-neutral-300 pt-1">※ 각 부문 제목(내신등급·대입합격 등)은 화면에서 직접 클릭하여 수정할 수 있습니다.</p>
           </div>
           <div class="bg-white/5 rounded-xl p-3 space-y-2 border border-white/10">
@@ -2936,7 +3037,8 @@
       if (!list.some(c => c.realIdx === activeCampusAccordionIdx)) activeCampusAccordionIdx = list[0].realIdx;
       grid.innerHTML = list.map(c => {
         const i = c.realIdx, short = stripHtml(c.region || c.name).replace(/\s+/g, " ");
-        return `<div class="campus-acc-card ${i === activeCampusAccordionIdx ? 'is-expanded' : ''}" data-campus-acc-idx="${i}" onmouseenter="setCampusAccordionActive(${i})" onclick="handleCampusAccordionClick(${i})"><img src="${c.mainImg}" alt="${stripHtml(c.name)}" class="campus-acc-bg" /><div class="campus-acc-veil"></div><div class="campus-acc-active-grad"></div><div class="campus-acc-head"><span class="campus-acc-sub">탑씨크리트학원</span><div class="campus-acc-title-row"><h2 data-editable="true" data-path="campuses.${i}.region" onclick="if(isEditMode)event.stopPropagation();" class="campus-acc-title">${c.region || short}</h2></div></div><div class="admin-only-control absolute top-3 right-3 z-30 flex-wrap gap-1 bg-black/80 p-1.5 rounded-xl border border-orange-500/60" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><button type="button" onclick="triggerImageFileUpload('campuses.${i}.mainImg')" class="px-2 py-1 bg-[#FF6B00] text-white text-[10px] font-bold rounded cursor-pointer">사진파일</button><button type="button" onclick="triggerImageChange('campuses.${i}.mainImg')" class="px-2 py-1 bg-neutral-700 text-white text-[10px] rounded cursor-pointer">URL</button><button type="button" onclick="moveCampusItem(${i},-1)" class="px-1.5 py-1 bg-neutral-700 text-white text-[10px] rounded cursor-pointer">◀</button><button type="button" onclick="moveCampusItem(${i},1)" class="px-1.5 py-1 bg-neutral-700 text-white text-[10px] rounded cursor-pointer">▶</button><button type="button" onclick="openCampusDetail(${i})" class="px-2 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded cursor-pointer">상세팝업</button><button type="button" onclick="deleteCampusItem(${i})" class="px-2 py-1 bg-red-600 text-white text-[10px] font-bold rounded cursor-pointer">삭제</button></div><div class="campus-acc-bottom"><div class="campus-acc-bottom-inner flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div class="space-y-1.5 min-w-0"><h3 data-editable="true" data-path="campuses.${i}.name" onclick="if(isEditMode)event.stopPropagation();" class="text-xl md:text-2xl font-extrabold text-white truncate">${c.name}</h3><div class="space-y-1 text-xs md:text-sm text-white/85"><p class="truncate"><i class="fa-solid fa-location-dot text-[#FFB800] mr-1.5"></i><span data-editable="true" data-path="campuses.${i}.addr" onclick="if(isEditMode)event.stopPropagation();">${c.addr}</span></p><p class="truncate"><i class="fa-solid fa-phone text-[#FFB800] mr-1.5"></i><span data-editable="true" data-path="campuses.${i}.tel" onclick="if(isEditMode)event.stopPropagation();">${c.tel}</span></p><p class="truncate text-white/70 text-xs"><i class="fa-regular fa-clock text-[#FFB800] mr-1.5"></i><span data-editable="true" data-path="campuses.${i}.time" onclick="if(isEditMode)event.stopPropagation();">${c.time || '평일 14:00 ~ 22:00'}</span></p></div></div><button type="button" onclick="event.stopPropagation();if(!isEditMode)openCampusDetail(${i});" class="shrink-0 px-5 py-2.5 rounded-full bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-extrabold shadow-lg transition flex items-center gap-2 cursor-pointer"><span>분원 상세 보기</span><i class="fa-solid fa-arrow-right text-[10px]"></i></button></div></div></div>`;
+        const bgUrl = normalizeMediaUrl(c.mainImg) || unsplash("1497366216548-37526070297c", 1000, 80);
+        return `<div class="campus-acc-card ${i === activeCampusAccordionIdx ? 'is-expanded' : ''}" data-campus-acc-idx="${i}" onmouseenter="setCampusAccordionActive(${i})" onclick="handleCampusAccordionClick(${i})"><img src="${bgUrl}" alt="${stripHtml(c.name)}" class="campus-acc-bg" /><div class="campus-acc-veil"></div><div class="campus-acc-active-grad"></div><div class="campus-acc-head"><span class="campus-acc-sub">탑씨크리트학원</span><div class="campus-acc-title-row"><h2 data-editable="true" data-path="campuses.${i}.region" onclick="if(isEditMode)event.stopPropagation();" class="campus-acc-title">${c.region || short}</h2></div></div><div class="admin-only-control absolute top-3 right-3 z-30 flex-wrap gap-1 bg-black/80 p-1.5 rounded-xl border border-orange-500/60" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><button type="button" onclick="triggerImageFileUpload('campuses.${i}.mainImg')" class="px-2 py-1 bg-[#FF6B00] text-white text-[10px] font-bold rounded cursor-pointer">사진파일</button><button type="button" onclick="triggerImageChange('campuses.${i}.mainImg')" class="px-2 py-1 bg-neutral-700 text-white text-[10px] rounded cursor-pointer">URL</button><button type="button" onclick="moveCampusItem(${i},-1)" class="px-1.5 py-1 bg-neutral-700 text-white text-[10px] rounded cursor-pointer">◀</button><button type="button" onclick="moveCampusItem(${i},1)" class="px-1.5 py-1 bg-neutral-700 text-white text-[10px] rounded cursor-pointer">▶</button><button type="button" onclick="openCampusDetail(${i})" class="px-2 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded cursor-pointer">상세팝업</button><button type="button" onclick="deleteCampusItem(${i})" class="px-2 py-1 bg-red-600 text-white text-[10px] font-bold rounded cursor-pointer">삭제</button></div><div class="campus-acc-bottom"><div class="campus-acc-bottom-inner flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div class="space-y-1.5 min-w-0"><h3 data-editable="true" data-path="campuses.${i}.name" onclick="if(isEditMode)event.stopPropagation();" class="text-xl md:text-2xl font-extrabold text-white truncate">${c.name}</h3><div class="space-y-1 text-xs md:text-sm text-white/85"><p class="truncate"><i class="fa-solid fa-location-dot text-[#FFB800] mr-1.5"></i><span data-editable="true" data-path="campuses.${i}.addr" onclick="if(isEditMode)event.stopPropagation();">${c.addr}</span></p><p class="truncate"><i class="fa-solid fa-phone text-[#FFB800] mr-1.5"></i><span data-editable="true" data-path="campuses.${i}.tel" onclick="if(isEditMode)event.stopPropagation();">${c.tel}</span></p><p class="truncate text-white/70 text-xs"><i class="fa-regular fa-clock text-[#FFB800] mr-1.5"></i><span data-editable="true" data-path="campuses.${i}.time" onclick="if(isEditMode)event.stopPropagation();">${c.time || '평일 14:00 ~ 22:00'}</span></p></div></div><button type="button" onclick="event.stopPropagation();if(!isEditMode)openCampusDetail(${i});" class="shrink-0 px-5 py-2.5 rounded-full bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-extrabold shadow-lg transition flex items-center gap-2 cursor-pointer"><span>분원 상세 보기</span><i class="fa-solid fa-arrow-right text-[10px]"></i></button></div></div></div>`;
       }).join("");
       refreshViewBindings();
     }
@@ -2967,8 +3069,9 @@
       if ($("detailBreadcrumbName")) $("detailBreadcrumbName").innerHTML = stripHtml(c.name);
       if ($("detailCampusSwitcher")) $("detailCampusSwitcher").innerHTML = siteData.campuses.map((cam, idx) => `<button type="button" onclick="openCampusDetail(${idx})" class="px-2.5 py-1.5 rounded text-xs font-bold transition cursor-pointer ${idx === i ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'}">${stripHtml(cam.region || cam.name)}</button>`).join("") + `<button type="button" onclick="closeCampusDetailModal();navigateTo('campus');" class="px-2.5 py-1.5 rounded text-xs font-bold bg-orange-50 text-[#FF6B00] hover:bg-[#FF6B00] hover:text-white transition ml-1 cursor-pointer">전체 분원 보기</button>`;
       const dc = $("campusDetailContent"); if (!dc) return;
-      const imgs = [c.mainImg, ...(c.gallery || [])], mapQ = stripHtml(c.mapQuery || c.addr || "천안시"), link = getResolvedCampusLink(i, "detail");
-      dc.innerHTML = `<div class="lg:col-span-6"><div class="flex flex-col xl:flex-row justify-between gap-5 mb-6"><div class="flex-1 min-w-0"><span data-editable="true" data-path="campuses.${i}.region" class="inline-block text-xs px-2.5 py-0.5 bg-neutral-100 text-neutral-600 border border-neutral-300 font-medium">${c.region}</span><h1 data-editable="true" data-path="campuses.${i}.name" class="text-2xl md:text-3xl font-bold text-neutral-900 mt-2.5 mb-4">${c.name}</h1><div class="space-y-2 text-xs md:text-sm text-neutral-700"><p><i class="fa-solid fa-location-dot w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.addr">${c.addr}</span></p><p><i class="fa-solid fa-phone w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.tel">${c.tel}</span></p><p><i class="fa-regular fa-clock w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.time">${c.time}</span></p><p><i class="fa-solid fa-tags w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.tags" class="font-medium text-neutral-800">${c.tags || '1:1밀착관리 자기주도학습'}</span></p></div></div><div class="flex flex-col items-end gap-2 shrink-0"><div class="grid grid-cols-3 gap-1.5 w-48">${(c.gallery || []).map((gImg, gi) => `<div class="relative aspect-square bg-neutral-100 cursor-pointer overflow-hidden rounded border border-neutral-200" onclick="jumpToCampusDetailSlide(${gi + 1})"><img src="${gImg}" class="w-full h-full object-cover" /><div class="admin-only-control absolute inset-x-0 bottom-0 bg-black/85 flex justify-between px-1 py-0.5 text-[9px] text-white z-20" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><button type="button" onclick="triggerImageFileUpload('campuses.${i}.gallery.${gi}')" class="hover:text-orange-400 font-bold cursor-pointer">파일</button><button type="button" onclick="triggerImageChange('campuses.${i}.gallery.${gi}')" class="hover:text-orange-400 cursor-pointer">URL</button><button type="button" onclick="deleteGalleryThumb(${i},${gi})" class="text-red-400 font-bold cursor-pointer">삭제</button></div></div>`).join("")}</div><div class="admin-only-control gap-1" onpointerdown="event.stopPropagation()"><button type="button" onclick="addGalleryThumbWithFile(${i})" class="px-2.5 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-[11px] font-bold rounded cursor-pointer">+ 서브 사진파일</button><button type="button" onclick="addGalleryThumb(${i})" class="px-2 py-1.5 bg-neutral-900 text-white text-[11px] font-bold rounded cursor-pointer">+ 기본추가</button></div></div></div><div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden rounded-xl border border-neutral-200"><div class="admin-only-control absolute top-3 left-3 z-30 gap-1.5 bg-neutral-900/95 p-2 rounded-lg border border-orange-500/70 shadow-lg" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><button type="button" onclick="triggerImageFileUpload('campuses.${i}.mainImg')" class="px-3 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-folder-open"></i> 대표 사진파일 변경</button><button type="button" onclick="triggerImageChange('campuses.${i}.mainImg')" class="px-2.5 py-1.5 bg-neutral-700 hover:bg-neutral-600 text-white text-xs font-bold rounded cursor-pointer">대표 사진 URL</button></div><div class="swiper campusDetailSwiper w-full h-full"><div class="swiper-wrapper">${imgs.map(u => `<div class="swiper-slide w-full h-full cursor-zoom-in relative" onclick="handleCampusBigImageClick('${u}')"><img src="${u}" class="w-full h-full object-cover" /><div class="absolute bottom-3 right-3 bg-black/60 text-white text-[11px] px-3 py-1 rounded">클릭하여 확대 보기</div></div>`).join("")}</div></div></div></div><div class="lg:col-span-6 flex flex-col justify-between space-y-6"><div class="border border-neutral-200 bg-[#FAFAFA] p-5 rounded-2xl shadow-sm"><div class="flex justify-between items-center mb-3.5"><div class="flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-[#FF6B00] text-lg"></i><h3 data-editable="true" data-path="campusPage.mapHeading" class="text-base md:text-lg font-bold text-neutral-900">${siteData.campusPage.mapHeading || '찾아오시는 길'}</h3></div><button type="button" onpointerdown="event.stopPropagation()" onclick="changeCampusMapAddress(${i})" class="admin-only-control px-3 py-1.5 bg-neutral-900 hover:bg-[#FF6B00] text-white text-xs font-bold rounded transition cursor-pointer">지도 주소 변경</button></div><div class="w-full h-64 sm:h-72 bg-neutral-200 overflow-hidden rounded-xl border border-neutral-300"><iframe width="100%" height="100%" style="border:0;" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe></div></div><div class="bg-[#141414] text-white p-6 md:p-7 rounded-2xl border border-neutral-800 shadow-lg flex flex-col justify-between space-y-5"><div><div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><span class="text-[11px] font-extrabold tracking-widest text-[#FFB800] uppercase">BRANCH DETAIL & OFFICIAL LINK</span><div class="admin-only-control items-center gap-1.5" onpointerdown="event.stopPropagation()"><button type="button" onclick="setCampusDetailLink(${i})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded shadow cursor-pointer flex items-center gap-1"><i class="fa-solid fa-link"></i> 현재 분원 링크 설정</button><button type="button" onclick="setUnifiedCampusLink('detail')" class="px-3 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded shadow cursor-pointer">전 분원 일괄 링크 설정</button></div></div><h3 data-editable="true" data-path="campuses.${i}.detailTitle" class="text-xl md:text-2xl font-bold text-white mb-2">${c.detailTitle || `${stripHtml(c.name)} 상세 안내 및 소식 확인`}</h3><p data-editable="true" data-path="campuses.${i}.detailDesc" class="text-xs md:text-sm text-neutral-300 leading-relaxed">${c.detailDesc || '아래 분원 상세확인 버튼을 클릭하시면 해당 분원의 블로그, 상세 시간표 및 소식 페이지로 이동합니다.'}</p><p class="admin-only-control mt-2 text-[11px] text-emerald-400 truncate">현재 이동 링크: ${link}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"><button type="button" onclick="if(!isEditMode)openCustomUrl('',${i},'detail')" class="w-full py-3.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs md:text-sm font-extrabold rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"><span data-editable="true" data-path="campuses.${i}.detailBtnText" onclick="if(isEditMode)event.stopPropagation();">${c.detailBtnText || '분원 상세확인 바로가기'}</span><i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i></button><button type="button" onclick="if(!isEditMode)openCustomUrl('',${i},'consult')" class="w-full py-3.5 bg-white/10 hover:bg-white hover:text-neutral-900 border border-white/25 text-white text-xs md:text-sm font-extrabold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"><span>1:1 상담 신청 바로가기</span><i class="fa-solid fa-arrow-right text-[11px]"></i></button></div></div></div>`;
+      const imgs = [c.mainImg, ...(c.gallery || [])].map(u => normalizeMediaUrl(u)).filter(Boolean);
+      const mapQ = stripHtml(c.mapQuery || c.addr || "천안시"), link = getResolvedCampusLink(i, "detail");
+      dc.innerHTML = `<div class="lg:col-span-6"><div class="flex flex-col xl:flex-row justify-between gap-5 mb-6"><div class="flex-1 min-w-0"><span data-editable="true" data-path="campuses.${i}.region" class="inline-block text-xs px-2.5 py-0.5 bg-neutral-100 text-neutral-600 border border-neutral-300 font-medium">${c.region}</span><h1 data-editable="true" data-path="campuses.${i}.name" class="text-2xl md:text-3xl font-bold text-neutral-900 mt-2.5 mb-4">${c.name}</h1><div class="space-y-2 text-xs md:text-sm text-neutral-700"><p><i class="fa-solid fa-location-dot w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.addr">${c.addr}</span></p><p><i class="fa-solid fa-phone w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.tel">${c.tel}</span></p><p><i class="fa-regular fa-clock w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.time">${c.time}</span></p><p><i class="fa-solid fa-tags w-5 text-neutral-500"></i> <span data-editable="true" data-path="campuses.${i}.tags" class="font-medium text-neutral-800">${c.tags || '1:1밀착관리 자기주도학습'}</span></p></div></div><div class="flex flex-col items-end gap-2 shrink-0"><div class="grid grid-cols-3 gap-1.5 w-48">${(c.gallery || []).map((gImg, gi) => `<div class="relative aspect-square bg-neutral-100 cursor-pointer overflow-hidden rounded border border-neutral-200" onclick="jumpToCampusDetailSlide(${gi + 1})"><img src="${normalizeMediaUrl(gImg)}" class="w-full h-full object-cover" /><div class="admin-only-control absolute inset-x-0 bottom-0 bg-black/85 flex justify-between px-1 py-0.5 text-[9px] text-white z-20" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><button type="button" onclick="triggerImageFileUpload('campuses.${i}.gallery.${gi}')" class="hover:text-orange-400 font-bold cursor-pointer">파일</button><button type="button" onclick="triggerImageChange('campuses.${i}.gallery.${gi}')" class="hover:text-orange-400 cursor-pointer">URL</button><button type="button" onclick="deleteGalleryThumb(${i},${gi})" class="text-red-400 font-bold cursor-pointer">삭제</button></div></div>`).join("")}</div><div class="admin-only-control gap-1" onpointerdown="event.stopPropagation()"><button type="button" onclick="addGalleryThumbWithFile(${i})" class="px-2.5 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-[11px] font-bold rounded cursor-pointer">+ 서브 사진파일</button><button type="button" onclick="addGalleryThumb(${i})" class="px-2 py-1.5 bg-neutral-900 text-white text-[11px] font-bold rounded cursor-pointer">+ 기본추가</button></div></div></div><div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden rounded-xl border border-neutral-200"><div class="admin-only-control absolute top-3 left-3 z-30 gap-1.5 bg-neutral-900/95 p-2 rounded-lg border border-orange-500/70 shadow-lg" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()"><button type="button" onclick="triggerImageFileUpload('campuses.${i}.mainImg')" class="px-3 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-folder-open"></i> 대표 사진파일 변경</button><button type="button" onclick="triggerImageChange('campuses.${i}.mainImg')" class="px-2.5 py-1.5 bg-neutral-700 hover:bg-neutral-600 text-white text-xs font-bold rounded cursor-pointer">대표 사진 URL</button></div><div class="swiper campusDetailSwiper w-full h-full"><div class="swiper-wrapper">${imgs.map(u => { const escU = u.replace(/\\/g, "\\\\").replace(/'/g, "\\'"); return `<div class="swiper-slide w-full h-full cursor-zoom-in relative" onclick="handleCampusBigImageClick('${escU}')"><img src="${u}" class="w-full h-full object-cover" /><div class="absolute bottom-3 right-3 bg-black/60 text-white text-[11px] px-3 py-1 rounded">클릭하여 확대 보기</div></div>`; }).join("")}</div></div></div></div><div class="lg:col-span-6 flex flex-col justify-between space-y-6"><div class="border border-neutral-200 bg-[#FAFAFA] p-5 rounded-2xl shadow-sm"><div class="flex justify-between items-center mb-3.5"><div class="flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-[#FF6B00] text-lg"></i><h3 data-editable="true" data-path="campusPage.mapHeading" class="text-base md:text-lg font-bold text-neutral-900">${siteData.campusPage.mapHeading || '찾아오시는 길'}</h3></div><button type="button" onpointerdown="event.stopPropagation()" onclick="changeCampusMapAddress(${i})" class="admin-only-control px-3 py-1.5 bg-neutral-900 hover:bg-[#FF6B00] text-white text-xs font-bold rounded transition cursor-pointer">지도 주소 변경</button></div><div class="w-full h-64 sm:h-72 bg-neutral-200 overflow-hidden rounded-xl border border-neutral-300"><iframe width="100%" height="100%" style="border:0;" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(mapQ)}&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe></div></div><div class="bg-[#141414] text-white p-6 md:p-7 rounded-2xl border border-neutral-800 shadow-lg flex flex-col justify-between space-y-5"><div><div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><span class="text-[11px] font-extrabold tracking-widest text-[#FFB800] uppercase">BRANCH DETAIL & OFFICIAL LINK</span><div class="admin-only-control items-center gap-1.5" onpointerdown="event.stopPropagation()"><button type="button" onclick="setCampusDetailLink(${i})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded shadow cursor-pointer flex items-center gap-1"><i class="fa-solid fa-link"></i> 현재 분원 링크 설정</button><button type="button" onclick="setUnifiedCampusLink('detail')" class="px-3 py-1.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs font-bold rounded shadow cursor-pointer">전 분원 일괄 링크 설정</button></div></div><h3 data-editable="true" data-path="campuses.${i}.detailTitle" class="text-xl md:text-2xl font-bold text-white mb-2">${c.detailTitle || `${stripHtml(c.name)} 상세 안내 및 소식 확인`}</h3><p data-editable="true" data-path="campuses.${i}.detailDesc" class="text-xs md:text-sm text-neutral-300 leading-relaxed">${c.detailDesc || '아래 분원 상세확인 버튼을 클릭하시면 해당 분원의 블로그, 상세 시간표 및 소식 페이지로 이동합니다.'}</p><p class="admin-only-control mt-2 text-[11px] text-emerald-400 truncate">현재 이동 링크: ${link}</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"><button type="button" onclick="if(!isEditMode)openCustomUrl('',${i},'detail')" class="w-full py-3.5 bg-[#FF6B00] hover:bg-[#F39200] text-white text-xs md:text-sm font-extrabold rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"><span data-editable="true" data-path="campuses.${i}.detailBtnText" onclick="if(isEditMode)event.stopPropagation();">${c.detailBtnText || '분원 상세확인 바로가기'}</span><i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i></button><button type="button" onclick="if(!isEditMode)openCustomUrl('',${i},'consult')" class="w-full py-3.5 bg-white/10 hover:bg-white hover:text-neutral-900 border border-white/25 text-white text-xs md:text-sm font-extrabold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"><span>1:1 상담 신청 바로가기</span><i class="fa-solid fa-arrow-right text-[11px]"></i></button></div></div></div>`;
       setTimeout(() => {
         campusDetailSwiperInstance?.destroy(true, true);
         campusDetailSwiperInstance = new Swiper(".campusDetailSwiper", { loop: imgs.length > 1, speed: 850, preventClicks: false, preventClicksPropagation: false, autoplay: isEditMode ? false : { delay: 5000, disableOnInteraction: false } });
@@ -3069,6 +3172,7 @@
       refreshViewBindings();
       requestAnimationFrame(() => {
         if (currentViewId === "philosophy") { setupPhilosophyObservers(); triggerPhilCeoEntrance(); updatePhilosophyStageVisuals(philStageRender, true); updatePhilosophyLowerMotion(true); }
+        ensureAutoPlayVideos();
       });
     }
     function applyEditModeAttributes() {
